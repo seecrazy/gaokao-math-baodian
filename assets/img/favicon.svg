@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 高考数学满分宝典 · 满分印章图标 -->
+  <circle cx="32" cy="32" r="29" fill="#14293d"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#c9971f" stroke-width="3"/>
+  <circle cx="32" cy="32" r="23" fill="none" stroke="#c9971f" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Songti SC, SimSun, serif" font-size="26" font-weight="700" fill="#c9971f">满</text>
+</svg>

@@ -1,0 +1,6 @@
+# 依赖与构建产物（本站零构建，此文件仅为防呆）
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.log

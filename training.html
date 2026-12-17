@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>训练中心 · 每日一练与进度追踪 | 高考数学满分宝典</title>
+  <meta name="description" content="每日 5 题限时一练、当场判分与讲解、错题五步复盘法、复习进度勾选追踪（保存在本地浏览器）。">
+  <meta name="theme-color" content="#14293d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">满</span>
+        <span>高考数学满分宝典</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="system.html">知识体系</a>
+        <a href="strategy.html">满分策略</a>
+        <a href="training.html">训练中心</a>
+        <a href="resources.html">资料站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">首页</a> / 训练中心</div>
+        <h1>训练中心</h1>
+        <p class="lead">
+          每天三个固定动作：<strong>5 题一练（10 分钟）→ 错题归因（5 分钟）→ 进度勾选（1 分钟）</strong>。
+          成绩与进度只存在你自己的浏览器里，不上传、不收集。
+        </p>
+      </div>
+    </section>
+
+    <!-- 每日一练 -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">DAILY QUIZ</p>
+          <h2>每日一练</h2>
+          <p class="lead">当天题目固定、隔日轮换，覆盖七大专题。单选题点选即判分，多选题需点「确认答案」。</p>
+        </div>
+
+        <div class="quiz" id="quiz">
+          <div class="quiz-head">
+            <span id="quiz-counter">第 1 / 5 题</span>
+            <span class="quiz-progress">
+              <span class="quiz-bar"><i id="quiz-bar-fill"></i></span>
+            </span>
+            <span>
+              <span id="quiz-topic" class="tag" style="background:rgba(255,255,255,.14); color:var(--on-navy); border-color:transparent;">专题</span>
+              <span id="quiz-type" class="tag" style="background:rgba(255,255,255,.14); color:var(--on-navy); border-color:transparent;">题型</span>
+            </span>
+          </div>
+
+          <div id="quiz-body">
+            <div class="quiz-body">
+              <div class="quiz-stem" id="quiz-stem"></div>
+              <div class="quiz-options" id="quiz-options"></div>
+              <div class="quiz-feedback" id="quiz-feedback"></div>
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-primary" id="quiz-next" style="display:none;">下一题</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quiz-result">
+            <div class="score-ring" id="quiz-score"></div>
+            <p class="lead" style="margin-top:8px;">本次练习完成</p>
+            <p class="quiz-score-log" id="quiz-score-log"></p>
+            <div class="btn-row" style="justify-content:center;">
+              <button type="button" class="btn btn-gold" id="quiz-retry">再练一组</button>
+              <a class="btn btn-ghost" href="system.html">回知识体系补漏</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>练完必须做的一步</strong>
+          错题不要只看讲解——按下面「错题五步法」的第一步，把错因写进错题本：
+          是<strong>知识漏洞</strong>、<strong>方法没掌握</strong>，还是<strong>非知识性丢分</strong>（抄错/算错/看漏）？
+          三类错因对应三种修法，混在一起复习等于没复习。
+        </div>
+      </div>
+    </section>
+
+    <!-- 错题五步法 -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ERROR LOOP</p>
+          <h2>错题五步法</h2>
+          <p class="lead">错题本不是抄题本。抄得再漂亮，不重做就毫无价值。五步闭环，每周走一轮。</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div>
+              <h3>当日重做</h3>
+              <p>晚自习或当晚，不看答案把错题重新做一遍。做不出来说明讲解没看懂，标记「二次卡壳」——这类题优先级最高。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>归因打标</h3>
+              <p>给每道错题贴一个标签：<span class="tag tag-red">知识漏洞</span> <span class="tag tag-gold">方法缺失</span> <span class="tag">非知识性</span>。知识漏洞回「知识体系」补考点；方法缺失背模板；非知识性靠计算纪律。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>变式自编</h3>
+              <p>把条件改一个数、把结论反过来问，自编一道变式题并做出来。能编题 = 真掌握，这是从 130 到 145 的分水岭。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>周测回炉</h3>
+              <p>周末把本周错题（不看过程）集中重做一遍。连续两次做对的题从本子上划掉——错题本应该越划越薄。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>月度清零</h3>
+              <p>每月末统计错因分布：若「非知识性」占比超过 20%，下月主攻计算纪律而非刷新题；若「知识漏洞」集中在某专题，回 <a href="system.html">知识体系</a> 重过该专题。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 进度追踪 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">PROGRESS</p>
+          <h2>复习进度追踪</h2>
+          <p class="lead">按「一轮建网」清单勾选，完成度就是你的无盲区进度。勾选状态保存在本机浏览器，关页面不丢。</p>
+        </div>
+
+        <div class="progress-panel" id="progress-panel">
+          <div class="progress-label">
+            <span>总体完成度</span>
+            <span class="mono"><span id="progress-done">0</span> / <span id="progress-total">0</span>　<span id="progress-pct">0%</span></span>
+          </div>
+          <div class="progress-meter"><i id="progress-fill"></i></div>
+          <div class="progress-label">
+            <span class="muted">勾选即保存 · 仅本机可见</span>
+            <button type="button" class="btn btn-ghost" id="progress-reset" style="padding:4px 12px; font-size:.82rem;">清空进度</button>
+          </div>
+
+          <div class="check-group-title">T1 函数与导数</div>
+          <ul class="checklist">
+            <li><label class="check-item"><input type="checkbox" data-task="t1-1"><span class="check-text">函数性质（单调/奇偶/周期/对称）专项 30 题，正确率 ≥ 90%</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t1-2"><span class="check-text">导数几何意义与切线题零失误（含切点不在曲上的陷阱）</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t1-3"><span class="check-text">单调性讨论「五段式」能默写，分类不重不漏</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t1-4"><span class="check-text">恒成立问题掌握分离参数法，压轴第 (2) 问能写出第一段</span></label></li>
+          </ul>
+
+          <div class="check-group-title">T2 解析几何</div>
+          <ul class="checklist">
+            <li><label class="check-item"><input type="checkbox" data-task="t2-1"><span class="check-text">三曲线定义、标准方程、<span class="mono">a/b/c/e</span> 关系秒答</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t2-2"><span class="check-text">「设而不求」联立流程熟练：联立 → Δ → 韦达，8 分钟内完成</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t2-3"><span class="check-text">弦长/面积两类问题各练 15 题，步骤分完整</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t2-4"><span class="check-text">定点定值题掌握「先猜后证」，选择填空直接用</span></label></li>
+          </ul>
+
+          <div class="check-group-title">T3 立体几何</div>
+          <ul class="checklist">
+            <li><label class="check-item"><input type="checkbox" data-task="t3-1"><span class="check-text">平行/垂直证明的判定定理链条能独立书写</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t3-2"><span class="check-text">建系求角全流程（坐标 → 法向量 → 夹角 → 图形判断锐钝）</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t3-3"><span class="check-text">外接球/内切球常见模型（正方体、墙角、对棱相等）各 5 题</span></label></li>
+          </ul>
+
+          <div class="check-group-title">T4 概率与统计</div>
+          <ul class="checklist">
+            <li><label class="check-item"><input type="checkbox" data-task="t4-1"><span class="check-text">分布列三步（取值 → 概率 → 验证和为 1）零失误</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t4-2"><span class="check-text">直方图、百分位数、分层抽样计算 10 题全对</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t4-3"><span class="check-text">独立性检验 <span class="mono">K²</span> 公式与三个临界值能默写</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t4-4"><span class="check-text">长情境题训练 5 题：读题即翻译成数学符号</span></label></li>
+          </ul>
+
+          <div class="check-group-title">T5 三角 / T6 数列 / T7 工具</div>
+          <ul class="checklist">
+            <li><label class="check-item"><input type="checkbox" data-task="t567-1"><span class="check-text">辅助角公式、和差角公式肌肉记忆（3 秒写出）</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t567-2"><span class="check-text">解三角形正余弦定理选用自如，多解必取舍</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t567-3"><span class="check-text">错位相减、裂项相消两种求和独立完成 10 题</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t567-4"><span class="check-text">基本不等式「一正二定三相等」自查习惯养成</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="t567-5"><span class="check-text">集合空集陷阱、充要条件方向零失误</span></label></li>
+          </ul>
+
+          <div class="check-group-title">考场流程（考前必须完成）</div>
+          <ul class="checklist">
+            <li><label class="check-item"><input type="checkbox" data-task="exam-1"><span class="check-text"><a href="strategy.html#time">120 分钟时间分配表</a> 在模考中演练 ≥ 5 次</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="exam-2"><span class="check-text">三条止损铁律（3 分钟/不空题/不恋战）形成条件反射</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="exam-3"><span class="check-text">近 3 年本省真题整卷限时 ≥ 6 套，记录非知识性丢分</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-task="exam-4"><span class="check-text">规范答题「信号句」清单逐条过一遍</span></label></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">高考数学满分宝典</div>
+          <p class="footer-note">面向目标 130–150 分的高中生。本站是学习方法与训练工具，不是官方考试机构，亦不承诺分数——分数来自你自己的重复训练。</p>
+        </div>
+        <div>
+          <div class="footer-title">站内导航</div>
+          <p><a href="index.html">首页</a><br>
+          <a href="system.html">知识体系</a><br>
+          <a href="strategy.html">满分策略</a><br>
+          <a href="resources.html">资料站</a></p>
+        </div>
+        <div>
+          <div class="footer-title">数据说明</div>
+          <p class="footer-note">练习成绩与进度仅保存在你自己的浏览器（localStorage），不上传、不收集。清除浏览器数据会同时清除记录。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 高考数学满分宝典</span>
+        <span>以官方发布的考试大纲与真题为准</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/quiz.js" defer></script>
+  <script src="assets/js/progress.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "高考数学满分宝典",
+  "short_name": "满分宝典",
+  "description": "面向目标 130–150 分高中生的高考数学训练工具",
+  "lang": "zh-CN",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f4f6f3",
+  "theme_color": "#14293d",
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

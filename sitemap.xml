@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  站点地图：部署前请把下面的 URL 域名替换为你的 GitHub Pages 地址，
+  例如 https://<username>.github.io/gaokao-math-baodian/
+  详见 HANDOFF.md「部署」章节。
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://USERNAME.github.io/gaokao-math-baodian/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://USERNAME.github.io/gaokao-math-baodian/system.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://USERNAME.github.io/gaokao-math-baodian/strategy.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://USERNAME.github.io/gaokao-math-baodian/training.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://USERNAME.github.io/gaokao-math-baodian/resources.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
