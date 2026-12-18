@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>限时模考 · 19 题 150 分 120 分钟仿真卷 | 高考数学满分宝典</title>
+  <meta name="description" content="新课标Ⅰ卷结构仿真：8 单选 + 3 多选 + 3 填空 + 5 解答，150 分 120 分钟倒计时；客观题自动判分，解答题按评分点自评，失分按考点进入错题本与专项训练。">
+  <meta name="theme-color" content="#14293d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">满</span>
+        <span>高考数学满分宝典</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="system.html">知识地图</a>
+        <a href="strategy.html">满分策略</a>
+        <a href="training.html">专项训练</a>
+        <a href="mock.html">限时模考</a>
+        <a href="resources.html">资料站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">首页</a> / 限时模考</div>
+        <h1>限时模考 · 19 题 · 150 分 · 120 分钟</h1>
+        <p class="lead">
+          按新课标Ⅰ卷结构组卷：<strong>8 道单选（40 分）+ 3 道多选（18 分）+ 3 道填空（15 分）+ 5 道解答（77 分）</strong>。
+          计时开考、断点续考、超时自动交卷；客观题自动判分，解答题对照评分点自评，失分点直达专项训练。
+        </p>
+      </div>
+    </section>
+
+    <!-- 考前说明 -->
+    <section class="section-tight" id="mock-intro">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">EXAM GUIDE</p>
+          <h2>考前须知</h2>
+        </div>
+        <div class="grid" style="gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+          <div class="card">
+            <h3>怎么考</h3>
+            <p>点击「开始考试」后倒计时立即启动，<strong>120 分钟</strong>后自动交卷。刷新页面可继续作答（进度存在本机）；到时间未交卷按已作答内容判分。</p>
+          </div>
+          <div class="card">
+            <h3>怎么判分</h3>
+            <p>单选对/错得 5/0 分；多选<strong>全对 6 分、对而不全 3 分、错选 0 分</strong>；填空 5 分；解答题按评分点<strong>逐项自评</strong>，勾选你实际拿到的步骤分。</p>
+          </div>
+          <div class="card">
+            <h3>考完怎么用</h3>
+            <p>客观题答错自动进<a href="training.html">错题本</a>；报告按专题给出得分率，失分题附讲解与「练同类题」深链，定点回到<a href="system.html">考点地图</a>补漏。</p>
+          </div>
+        </div>
+
+        <div class="btn-row" style="justify-content:center; margin-top:22px;">
+          <button type="button" class="btn btn-gold" id="mock-start">开始考试（120 分钟）</button>
+          <button type="button" class="btn btn-primary" id="mock-resume" hidden>继续未完成的考试</button>
+        </div>
+        <p class="muted" style="text-align:center; margin-top:10px;">
+          建议：找一个完整不受打扰的 120 分钟，严格按考场节奏做；用 <a href="strategy.html#time">时间分配表</a> 卡每道题的时间盒。
+        </p>
+      </div>
+    </section>
+
+    <!-- 考试界面 -->
+    <section class="section" id="mock-exam" style="display:none;">
+      <div class="container">
+        <div class="mock-topbar">
+          <span class="mock-timer" id="mock-timer" role="timer" aria-label="剩余时间">02:00:00</span>
+          <span class="mock-exam-meta">19 题 · 150 分 · 答题进度自动保存</span>
+          <button type="button" class="btn btn-gold" id="mock-submit">交卷</button>
+        </div>
+
+        <div class="mock-qcard">
+          <p class="mock-qmeta" id="mock-meta">第 1 题</p>
+          <div class="quiz-stem" id="mock-stem"></div>
+          <div class="quiz-options mock-area" id="mock-area"></div>
+          <div class="btn-row mock-nav">
+            <button type="button" class="btn btn-ghost" id="mock-prev">上一题</button>
+            <button type="button" class="btn btn-primary" id="mock-next">下一题</button>
+          </div>
+        </div>
+
+        <div class="mock-sheet-wrap">
+          <p class="mock-sheet-title">答题卡 <span class="muted">（点击题号跳转；已作答自动标亮）</span></p>
+          <div class="mock-sheet" id="mock-sheet"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 成绩报告 -->
+    <section class="section section-alt" id="mock-report" style="display:none;">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">REPORT</p>
+          <h2>模考报告</h2>
+        </div>
+        <div class="score-ring" id="mock-score">0 <small>/ 150</small></div>
+        <p class="quiz-score-log" id="mock-score-log" style="text-align:center;"></p>
+
+        <h3 style="margin-top:28px;">分专题得分</h3>
+        <div class="mastery-list" id="mock-breakdown"></div>
+
+        <h3 style="margin-top:28px;">失分明细与讲解</h3>
+        <div class="mock-details" id="mock-details"></div>
+
+        <div class="btn-row" style="justify-content:center; margin-top:20px;">
+          <button type="button" class="btn btn-gold" id="mock-retry">再考一次</button>
+          <a class="btn btn-ghost" href="training.html">去练错题</a>
+          <a class="btn btn-ghost" href="system.html">回考点地图</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">高考数学满分宝典</div>
+          <p class="footer-note">面向目标 130–150 分的高中生。本站是学习方法与训练工具，不是官方考试机构，亦不承诺分数——分数来自你自己的重复训练。</p>
+        </div>
+        <div>
+          <div class="footer-title">站内导航</div>
+          <p><a href="index.html">首页</a><br>
+          <a href="system.html">知识地图</a><br>
+          <a href="strategy.html">满分策略</a><br>
+          <a href="training.html">专项训练</a><br>
+          <a href="mock.html">限时模考</a><br>
+          <a href="resources.html">资料站</a></p>
+        </div>
+        <div>
+          <div class="footer-title">数据说明</div>
+          <p class="footer-note">练习成绩与进度仅保存在你自己的浏览器（localStorage），不上传、不收集。清除浏览器数据会同时清除记录。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 高考数学满分宝典</span>
+        <span>以官方发布的考试大纲与真题为准</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/bank.js" defer></script>
+  <script src="assets/js/mock-paper.js" defer></script>
+  <script src="assets/js/mock.js" defer></script>
+</body>
+</html>

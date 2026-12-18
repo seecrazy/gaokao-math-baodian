@@ -1,18 +1,18 @@
 # 维护与交接手册 · 高考数学满分宝典
 
 > 面向下一位维护者。先读本文，再读 `README.md` / `DESIGN.md` / `PROGRESS.md`。
-> 最后更新：2026-12-17
+> 最后更新：2026-12-18
 
 ## 1. 一分钟了解
 
 - **项目**：高考数学满分宝典，零构建纯静态网站，无后端、无依赖。
-- **页面**：`index.html` / `system.html` / `strategy.html` / `training.html` / `resources.html` / `404.html`。
-- **样式**：`assets/css/styles.css`（单文件设计系统，令牌在顶部 `:root`）。
-- **脚本**：`assets/js/site.js`（导航）、`quiz.js`（每日一练）、`progress.js`（进度清单）。
-- **题库**：`assets/js/quiz.js` 内的 `BANK` 数组（14 题，含 2 多选）。
+- **页面**：`index.html` / `system.html`（知识地图）/ `strategy.html` / `training.html`（专项训练）/ `mock.html`（限时模考）/ `resources.html` / `404.html`。
+- **样式**：`assets/css/styles.css`（单文件设计系统，令牌在顶部 `:root`，v1.1 组件在第 21 节）。
+- **脚本**：`site.js`（导航）、`core.js`（GK 命名空间/存储/判分工具）、`bank.js`（77 题题库）、`mock-paper.js`（19 题模考卷）、`knowledge.js`（39 考点 + 地图填充）、`quiz.js`（三模式练习引擎）、`mock.js`（模考引擎）、`progress.js`（进度清单）。
+- **题库**：`bank.js` 的 `window.GK_BANK` 数组（77 题：单选 + 多选，覆盖 39 考点）；模考卷在 `mock-paper.js` 的 `window.GK_MOCK`（19 题，含 5 道解答题评分点）。
 - **静态检查**：`tools/check.py`（Python 3，无第三方库）。
 - **部署**：GitHub Pages，`.github/workflows/deploy.yml`（纯上传，无构建步骤）。
-- **数据存储**：浏览器 `localStorage`，键名前缀 `gkbaodian:`。
+- **数据存储**：浏览器 `localStorage`，键名前缀 `gkbaodian:`（清单见第 5.1 节）。
 
 ## 2. 本地启动
 
@@ -69,14 +69,16 @@ python tools/check.py    # 退出码 0 = 通过
 
 ## 4. 内容维护
 
-### 4.1 新增一道题（`assets/js/quiz.js`）
+### 4.1 新增一道题（`assets/js/bank.js`）
 
-在 `BANK` 数组追加对象：
+在 `window.GK_BANK` 数组追加对象：
 
 ```js
 {
-  id: "ellipse-e",            // 唯一，小写连字符
-  topic: "解析几何",           // 会显示为专题标签，建议与 system.html 七大专题一致
+  id: "ellipse-e",            // 唯一，小写连字符（模考卷用 mk01–mk19 前缀区分）
+  topic: "T2",                // 专题键 T1–T7（与 core.js TOPICS 一致）
+  kp: "ana-conic-prop",       // 考点键，必须是 knowledge.js 39 考点之一
+  diff: 2,                    // 1 基础 | 2 中档 | 3 压轴
   type: "single",             // "single" 单选 | "multi" 多选
   stem: "题干（可含 HTML：<span class='mono'>…</span>）",
   options: ["选项 A 文本", "…", "…", "…"],   // 固定 4 项
@@ -89,10 +91,11 @@ python tools/check.py    # 退出码 0 = 通过
 
 1. **单选 `answer` 长度 1，多选长度 ≥ 2**，且都必须是 0–3 的下标。
 2. 多选题至少要有 1 个错误项（否则「全对/错选」档位无意义）。
-3. 每日题组 = 4 单选 + 1 多选（`pickDaily()` 保证）；**单选池至少要 4 道**，多选池至少 1 道，否则抽题退化。
-4. 数学表达式用 Unicode + `<sup>/<sub>`，不引入 KaTeX；行内包 `.mono`。
-5. 新题写完后：起本地服务器 → 打开 `training.html` → 连点「再练一组」多轮，确认新题出现且判分/讲解正确。
-6. 题量数字散落在文案里（首页、README、PROGRESS 的「14 题」）——**改题量后全局搜索 `14` 同步更新**。
+3. 每日题组 = 4 单选 + 1 多选（`pickDaily()` 保证）；**单选池至少要 4 道**，多选池至少 1 道。
+4. `kp` 必须存在于 `knowledge.js` 的 `GK_KPS`，否则考点筛选/地图题数会漏计；新增考点要同时改 `knowledge.js` 与 `system.html` 对应表格行。
+5. 数学表达式用 Unicode + `<sup>/<sub>`，不引入 KaTeX；行内包 `.mono`。
+6. 新题写完后：起本地服务器 → 打开 `training.html` → 用筛选选中该考点开组，确认新题出现且判分/讲解正确；再看 `system.html` 该考点「题数」是否 +1。
+7. 题量数字散落在文案里（首页、README、PROGRESS 的「77 题」「39 考点」）——**改题量后全局搜索同步更新**。
 
 ### 4.2 修改进度清单（`training.html` + `progress.js`）
 
@@ -101,15 +104,18 @@ python tools/check.py    # 退出码 0 = 通过
 - 新增任务直接追加 checkbox，进度条分母由 JS 自动统计。
 - 清空逻辑带 `confirm()`，不要去掉确认框。
 
-### 4.3 修改七大专题（`system.html`）
+### 4.3 修改知识地图（`system.html` + `knowledge.js`）
 
-- 每个专题是 `<details class="topic-card">`，内部结构：`<h3 class="topic-name">` + 考点清单 / 满分策略 / 易错点三段。
-- 专题名必须保持 `h3`（标题层级 `h1→h2→h3` 不跳级，Lighthouse axe 会查）。
+- 考点表是静态 HTML 行：`<tr><td>考点名</td>…<td class="mono" data-count-kp="考点键">—</td><td><a href="training.html?topic=…&kp=…">去练题 →</a></td></tr>`。
+- **题数与覆盖条由 `knowledge.js` 自动填充**（`data-count-kp` / `data-count-total` / `data-count-coverage`），不要手写数字。
+- 新增考点的同步清单：`knowledge.js` 的 `GK_KPS` 加条目 → `system.html` 加表格行（含 `data-count-kp` 与深链）→ `bank.js` 至少配 1 道题。
+- 考点表最后一列表头必须有文字（空 `<th></th>` 会让 axe `td-has-header` 失败——v1.1 踩过）。
+- 每个专题的 `<details>` 内专题名保持 `h3`（标题层级不跳级）。
 - 分值地图表格的占比是估算值，改动时保留「估算、非题号预测」的免责说明。
 
 ### 4.4 修改站点文案 / 导航
 
-- 五链接导航在**每个页面**的 `<header>` 里（纯静态无模板，改导航要改 6 处）；当前页高亮由 `site.js` 按文件名打 `aria-current`，新页面无需改 JS。
+- **六链接**导航（首页/知识地图/满分策略/专项训练/限时模考/资料站）在**每个页面**的 `<header>` 里（纯静态无模板，改导航要改 7 处）；当前页高亮由 `site.js` 按文件名打 `aria-current`，新页面无需改 JS，**不要在 HTML 里手写 `aria-current`**（会重复打标）。
 - 页脚同理，每个页面一份；页脚栏目标题用 `<div class="footer-title">`，**不要改回 `<h4>`**（会造成标题跳级）。
 - 全站声明（非官方、不承诺分数、估算免责）分散在页脚与各页角落，删除前先读 DESIGN.md 第 6 节内容原则。
 
@@ -121,15 +127,20 @@ python tools/check.py    # 退出码 0 = 通过
 | --- | --- | --- |
 | `gkbaodian:quiz-best` | 每日一练历史最佳分（数字字符串） | `quiz.js` |
 | `gkbaodian:quiz-attempts` | 累计练习次数 | `quiz.js` |
+| `gkbaodian:mistakes:v1` | 错题本 `[{id, stem, topic, kp, count, ts, source}]` | `core.js` |
+| `gkbaodian:stats:v1` | 掌握度 `{"T1": {a: 已练, c: 全对}, …}` | `core.js` |
+| `gkbaodian:mock-best` | 模考历史最佳分 | `mock.js` |
+| `gkbaodian:mock-attempts` | 累计模考次数 | `mock.js` |
+| `gkbaodian:mock-session:v1` | 模考断点（作答 + 截止时间戳 + submitted） | `mock.js` |
 | `gkbaodian:checklist:v1` | 进度清单 `{ "task-id": true, … }` | `progress.js` |
 
 - 前缀 `gkbaodian:` 与兄弟项目 `zkbaodian:` 区分；新增键**必须**带前缀。
-- 清单键带版本号 `:v1`；改数据结构时升 `:v2` 并写迁移（读旧键 → 转换 → 写新键 → 删旧键）。
-- 所有读写已包 try/catch（隐私模式禁用存储时不报错、不阻塞）。新增读写沿用同样写法。
+- 列表/对象键带版本号 `:v1`；改数据结构时升 `:v2` 并写迁移（读旧键 → 转换 → 写新键 → 删旧键）。
+- 所有读写已包 try/catch（隐私模式禁用存储时不报错、不阻塞）。新增读写沿用同样写法（`GK.readJSON/writeJSON`）。
 
 ### 5.2 无备份导出
 
-当前**没有** JSON 导出/导入功能（v1.0 范围外）。清空按钮是唯一数据出口。若加导出，见 PROGRESS「后续计划 P2」。
+当前**没有** JSON 导出/导入功能。清空按钮是唯一数据出口。若加导出，见 PROGRESS「后续计划 P2」。
 
 ## 6. 样式维护
 
@@ -149,7 +160,7 @@ python tools/check.py    # 退出码 0 = 通过
 | 改动类型 | 最低验证 |
 | --- | --- |
 | 任意 | `python tools/check.py` |
-| JS（题库/判分/清单） | 起服 → 浏览器跑一遍训练中心全流程 + 刷新确认持久化 |
+| JS（题库/判分/清单/模考） | 起服 → 浏览器跑一遍专项训练全流程 + 一遍模考交卷 + 刷新确认持久化 |
 | HTML 结构/文案 | 浏览器巡检该页 + 控制台 0 错误 |
 | CSS/颜色 | Lighthouse a11y（深浅两套主题都要，见下） |
 
@@ -162,13 +173,25 @@ python tools/check.py    # 退出码 0 = 通过
 
 失败项以 `color-contrast` 和 `heading-order` 最常见，处理方式见 4.3 与第 6 节。
 
-### 7.3 交互回归清单（训练中心）
+### 7.3 交互回归清单（专项训练 + 限时模考）
+
+专项训练：
 
 - 单选：点选 → 立即判分 → 讲解出现 → 下一题。
 - 多选：点选不判分 → 「确认答案」→ 三档徽标（✓ 全对 / ◐ 部分正确 / ✗ 含错选）。
-- 第 5 题后结果页 + 历史最佳/次数更新；「再练一组」回到第 1 题。
+- 筛选：选专题/难度/题型/考点 → 「开始专项训练」组题；「清空条件」归零。
+- 深链：`training.html?topic=T1&diff=2&type=single&kp=xxx` → 下拉回填且直接开考。
+- 每日一练：5 题结果页 + 最佳/次数更新；「再练一组」回到第 1 题。
+- 错题本：答错入本（计次 +1）→ 错题重练全对 → 自动移出；掌握度进度条更新。
 - 清单勾选 → 刷新仍在；清空 → confirm → 归零。
 - 同日重进题组相同（按日种子，属设计行为）。
+
+限时模考：
+
+- 开考 → 倒计时走动 → 答题卡 19 格 → 点选/填空/评分点勾选均即时保存。
+- 刷新页面 → 「继续未完成的考试」→ 恢复题位、作答与剩余时间。
+- 交卷（confirm）→ 成绩环 + 分专题得分率 + 失分明细 + 错题入库 + 最佳分记录。
+- 报告里「练同类题」深链 → 专项训练带筛选开组。
 
 ## 8. 常见问题
 
@@ -208,7 +231,7 @@ python tools/check.py    # 退出码 0 = 通过
 
 1. 新建 `xxx.html`，复制任一页的 header/footer/skip-link 结构。
 2. 顶部 `<head>` 补 title/description/canonical（对照现有页）。
-3. 导航加链接（6 个页面的 header 都要加，除非你先做模板化重构）。
+3. 导航加链接（7 个页面的 header 都要加，除非你先做模板化重构）。
 4. `sitemap.xml` 加 URL（记得是替换后的真域名）。
 5. `tools/check.py` 的 `PAGE_FILES` 与 `NAV_LINKS` 加入新文件名。
 6. 跑 `python tools/check.py` + 浏览器巡检。
@@ -216,19 +239,20 @@ python tools/check.py    # 退出码 0 = 通过
 ## 9. 交接检查清单
 
 - [ ] `python tools/check.py` 退出码 0。
-- [ ] 本地起服，6 页控制台 0 错误，导航高亮正确。
-- [ ] 训练中心全流程（单选/多选三档/结果页/再来一组/清单持久化/清空）可用。
+- [ ] 本地起服，7 页控制台 0 错误，导航高亮正确。
+- [ ] 专项训练全流程（筛选/深链/每日一练/错题重练/掌握度/清单持久化/清空）可用。
+- [ ] 限时模考全流程（开考/作答/刷新续考/交卷判分/报告/错题入库）可用。
 - [ ] Lighthouse 深浅双主题 a11y = 100。
 - [ ] `sitemap.xml` 的 `USERNAME` 已替换为真实地址。
 - [ ] GitHub Pages 已开启（Actions 或分支直发二选一），线上冒烟通过。
-- [ ] 文档中的数量（题数、清单项数、页面数）与实际一致。
+- [ ] 文档中的数量（题数、考点数、清单项数、页面数）与实际一致。
 - [ ] 变更已提交到 Git。
 
 ## 10. 当前仓库状态
 
-- 版本：v1.0。
-- 内容：6 页；题库 14 题（12 单选 + 2 多选，每日 4+1）；进度清单 24 项；七大专题。
-- 验证：check.py PASS（0/0）；6 页 Lighthouse a11y/best-practices/seo 深浅双主题全 100；交互回归全通过（详见 PROGRESS.md）。
-- 文档：`README.md`、`DESIGN.md`、`PROGRESS.md`、`HANDOFF.md` 已就位。
+- 版本：v1.1。
+- 内容：7 页；题库 77 题（39 考点全覆盖）+ 模考卷 19 题（150 分）；进度清单 24 项。
+- 验证：check.py PASS（0/0，7 页）；7 页 Lighthouse a11y/best-practices/seo 深浅双主题全 100；专项训练与模考交互回归全通过（详见 PROGRESS.md）。
+- 文档：`README.md`、`DESIGN.md`、`PROGRESS.md`、`HANDOFF.md` 已同步 v1.1。
 - Git：本地仓库已初始化并提交（见 `git log`）。
-- 已知待办：GitHub Pages 实跑、`sitemap` 占位符替换、题库扩容、错题本地留存（P0/P1 清单见 PROGRESS.md 第 6 节）。
+- 已知待办：GitHub Pages 实跑、`sitemap` 占位符替换、题库继续扩容（P0/P1 清单见 PROGRESS.md 第 6 节）。

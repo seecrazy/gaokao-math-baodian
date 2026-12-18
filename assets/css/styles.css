@@ -731,7 +731,7 @@ table.data .num {
   margin-bottom: 2px;
 }
 
-/* ---------- 11. 专题卡片（知识体系） ---------- */
+/* ---------- 11. 专题卡片（知识地图） ---------- */
 .topic-card {
   background: var(--white);
   border: 1px solid var(--line);
@@ -819,7 +819,7 @@ table.data .num {
   margin-bottom: 4px;
 }
 
-/* ---------- 12. 训练中心：测验 ---------- */
+/* ---------- 12. 专项训练：测验 ---------- */
 .quiz {
   background: var(--white);
   border: 1px solid var(--line);
@@ -1020,7 +1020,7 @@ table.data .num {
   margin-top: 14px;
 }
 
-/* ---------- 13. 训练中心：进度追踪 ---------- */
+/* ---------- 13. 专项训练：进度追踪 ---------- */
 .progress-panel {
   background: var(--white);
   border: 1px solid var(--line);
@@ -1440,6 +1440,493 @@ table.data .num {
 
   .quiz-body {
     padding: 20px 16px 16px;
+  }
+}
+
+/* ---------- 21. v1.1：考点地图 / 专项筛选 / 错题本 / 掌握度 / 限时模考 ---------- */
+.input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.filter-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+  margin-bottom: 22px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.filter-field {
+  display: grid;
+  gap: 6px;
+}
+
+.filter-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.filter-actions {
+  margin-top: 16px;
+}
+
+.filter-hint {
+  margin-top: 10px;
+  font-size: 0.88rem;
+}
+
+.btn-mini {
+  padding: 4px 12px;
+  font-size: 0.82rem;
+}
+
+.tag-mini {
+  font-size: 0.7rem;
+  padding: 1px 8px;
+  flex: none;
+}
+
+/* 考点地图：覆盖条 */
+.coverage-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.coverage-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 14px;
+  text-align: center;
+}
+
+.coverage-item b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  color: var(--gold-deep);
+  margin-bottom: 4px;
+}
+
+.coverage-item span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* 考点地图：专题表块 */
+.kp-block {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px 14px;
+  margin-bottom: 16px;
+}
+
+.kp-topic {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 1.05rem;
+  margin: 0 0 10px;
+}
+
+.kp-topic .muted {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.kp-topic .btn {
+  margin-left: auto;
+}
+
+.kp-block .table-wrap {
+  margin: 0;
+}
+
+.kp-block .data td,
+.kp-block .data th {
+  padding: 8px 10px;
+}
+
+/* 错题本 */
+.mistake-list {
+  display: grid;
+  gap: 10px;
+}
+
+.mistake-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+}
+
+.mistake-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mistake-stem {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.mistake-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.mistake-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--red-deep);
+  background: var(--red-soft);
+  border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+/* 掌握度 / 得分率行 */
+.mastery-list {
+  display: grid;
+  gap: 8px;
+}
+
+.mastery-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) 1fr minmax(90px, auto);
+  align-items: center;
+  gap: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+
+.mastery-name {
+  font-size: 0.93rem;
+  color: var(--ink-2);
+}
+
+.mastery-meter {
+  margin: 0;
+  height: 10px;
+}
+
+.mastery-stat {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.progress-meter .progress-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--blue), var(--gold));
+  transition: width 0.3s ease;
+}
+
+/* 限时模考：顶栏与倒计时 */
+.mock-topbar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 4px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.mock-timer {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--blue-deep);
+  background: var(--blue-soft);
+  border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
+  border-radius: var(--radius-sm);
+  padding: 4px 14px;
+  letter-spacing: 0.08em;
+}
+
+.mock-timer.is-warn {
+  color: var(--gold-deep);
+  background: var(--gold-soft);
+  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
+}
+
+.mock-timer.is-over {
+  color: var(--red-deep);
+  background: var(--red-soft);
+  border-color: color-mix(in srgb, var(--red) 40%, transparent);
+}
+
+.mock-exam-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  flex: 1;
+}
+
+/* 限时模考：题卡 */
+.mock-qcard {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+  padding: 22px 24px;
+}
+
+.mock-qmeta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.mock-hint {
+  font-size: 0.86rem;
+  margin-top: 10px;
+}
+
+.mock-nav {
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.mock-fill {
+  max-width: 420px;
+}
+
+/* 限时模考：答题卡 */
+.mock-sheet-wrap {
+  margin-top: 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.mock-sheet-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+
+.mock-sheet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sheet-cell {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper-soft);
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.sheet-cell:hover {
+  border-color: var(--blue);
+}
+
+.sheet-cell.is-done {
+  background: var(--green-soft);
+  border-color: color-mix(in srgb, var(--green) 45%, transparent);
+  color: var(--green-deep);
+}
+
+.sheet-cell.is-current {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--btn-primary-fg);
+  font-weight: 700;
+}
+
+/* 限时模考：解答题评分点自评 */
+.rubric {
+  display: grid;
+  gap: 8px;
+}
+
+.rubric-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.rubric-row:has(input:checked) {
+  background: var(--green-soft);
+  border-color: color-mix(in srgb, var(--green) 40%, transparent);
+}
+
+.rubric-row input {
+  margin-top: 4px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--green);
+  flex: none;
+  cursor: pointer;
+}
+
+.rubric-score {
+  font-family: var(--font-mono);
+  color: var(--gold-deep);
+}
+
+.rubric-total {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  margin: 6px 0 0;
+}
+
+/* 限时模考：报告 */
+#mock-report .score-ring {
+  font-family: var(--font-mono);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--gold-deep);
+  line-height: 1.1;
+  text-align: center;
+}
+
+#mock-report .score-ring small {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.mock-details {
+  display: grid;
+  gap: 14px;
+}
+
+.mock-detail {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.mock-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mock-detail-score {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--red-deep);
+}
+
+.mock-detail-stem {
+  color: var(--ink-2);
+}
+
+.mock-ref {
+  background: var(--paper-soft);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.93rem;
+}
+
+.mock-detail .btn {
+  justify-self: start;
+}
+
+@media (max-width: 720px) {
+  .mastery-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .mastery-row .mastery-meter {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .mistake-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mock-timer {
+    font-size: 1.2rem;
+  }
+
+  .mock-qcard {
+    padding: 18px 16px;
   }
 }
 

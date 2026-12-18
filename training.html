@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>训练中心 · 每日一练与进度追踪 | 高考数学满分宝典</title>
-  <meta name="description" content="每日 5 题限时一练、当场判分与讲解、错题五步复盘法、复习进度勾选追踪（保存在本地浏览器）。">
+  <title>专项训练 · 每日一练、考点组题与错题本 | 高考数学满分宝典</title>
+  <meta name="description" content="每日 5 题一练、按专题/难度/题型/考点组题（77 题题库、39 考点全覆盖）、错题本自动归集、掌握度统计与复习进度勾选（保存在本地浏览器）。">
   <meta name="theme-color" content="#14293d">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -21,9 +21,10 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">菜单</button>
       <nav class="site-nav" id="site-nav" aria-label="主导航">
         <a href="index.html">首页</a>
-        <a href="system.html">知识体系</a>
+        <a href="system.html">知识地图</a>
         <a href="strategy.html">满分策略</a>
-        <a href="training.html">训练中心</a>
+        <a href="training.html">专项训练</a>
+        <a href="mock.html">限时模考</a>
         <a href="resources.html">资料站</a>
       </nav>
     </div>
@@ -32,24 +33,78 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumb"><a href="index.html">首页</a> / 训练中心</div>
-        <h1>训练中心</h1>
+        <div class="breadcrumb"><a href="index.html">首页</a> / 专项训练</div>
+        <h1>专项训练</h1>
         <p class="lead">
-          每天三个固定动作：<strong>5 题一练（10 分钟）→ 错题归因（5 分钟）→ 进度勾选（1 分钟）</strong>。
-          成绩与进度只存在你自己的浏览器里，不上传、不收集。
+          <strong>正确的方法 + 足够的练习 = 无限逼近满分。</strong>
+          每日一练保持手感，考点组题补齐漏洞，错题本自动归集——成绩与进度只存在你自己的浏览器里，不上传、不收集。
         </p>
       </div>
     </section>
 
-    <!-- 每日一练 -->
+    <!-- 训练场：筛选 + 题卡 -->
     <section class="section-tight">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">DAILY QUIZ</p>
-          <h2>每日一练</h2>
-          <p class="lead">当天题目固定、隔日轮换，覆盖七大专题。单选题点选即判分，多选题需点「确认答案」。</p>
+          <p class="eyebrow">TRAINING GROUND</p>
+          <h2>训练场</h2>
+          <p class="lead">
+            先选条件组一组题（每组最多 15 题），或者直接开今日一练。
+            单选题点选即判分，多选题需点「确认答案」。
+          </p>
         </div>
 
+        <!-- 专项筛选 -->
+        <div class="filter-card" id="filter-card">
+          <div class="filter-grid">
+            <label class="filter-field">
+              <span class="filter-label">专题</span>
+              <select id="filter-topic" class="input">
+                <option value="">全部专题</option>
+                <option value="T1">T1 函数与导数</option>
+                <option value="T2">T2 解析几何</option>
+                <option value="T3">T3 立体几何</option>
+                <option value="T4">T4 概率与统计</option>
+                <option value="T5">T5 三角函数与解三角形</option>
+                <option value="T6">T6 数列</option>
+                <option value="T7">T7 集合、不等式与常用工具</option>
+              </select>
+            </label>
+            <label class="filter-field">
+              <span class="filter-label">难度</span>
+              <select id="filter-diff" class="input">
+                <option value="">全部难度</option>
+                <option value="1">1 基础</option>
+                <option value="2">2 中档</option>
+                <option value="3">3 压轴</option>
+              </select>
+            </label>
+            <label class="filter-field">
+              <span class="filter-label">题型</span>
+              <select id="filter-type" class="input">
+                <option value="">全部题型</option>
+                <option value="single">单选题</option>
+                <option value="multi">多选题</option>
+              </select>
+            </label>
+            <label class="filter-field">
+              <span class="filter-label">考点</span>
+              <select id="kp-select" class="input">
+                <option value="">全部考点</option>
+              </select>
+            </label>
+          </div>
+          <div class="btn-row filter-actions">
+            <button type="button" class="btn btn-primary" id="filter-start">开始专项训练</button>
+            <button type="button" class="btn btn-gold" id="daily-start">今日一练（5 题）</button>
+            <button type="button" class="btn btn-ghost" id="filter-clear">清空条件</button>
+          </div>
+          <p class="muted filter-hint">
+            提示：知识地图每个考点旁的「去练题」会带着筛选条件深链到这里的对应题组。
+          </p>
+        </div>
+
+        <!-- 题卡（每日一练 / 专项 / 错题重练共用） -->
         <div class="quiz" id="quiz">
           <div class="quiz-head">
             <span id="quiz-counter">第 1 / 5 题</span>
@@ -79,7 +134,7 @@
             <p class="quiz-score-log" id="quiz-score-log"></p>
             <div class="btn-row" style="justify-content:center;">
               <button type="button" class="btn btn-gold" id="quiz-retry">再练一组</button>
-              <a class="btn btn-ghost" href="system.html">回知识体系补漏</a>
+              <a class="btn btn-ghost" href="system.html">回知识地图补漏</a>
             </div>
           </div>
         </div>
@@ -90,6 +145,36 @@
           是<strong>知识漏洞</strong>、<strong>方法没掌握</strong>，还是<strong>非知识性丢分</strong>（抄错/算错/看漏）？
           三类错因对应三种修法，混在一起复习等于没复习。
         </div>
+      </div>
+    </section>
+
+    <!-- 错题本 -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">MISTAKE BOOK</p>
+          <h2>错题本 <span class="tag" id="mistake-count">0 题</span></h2>
+          <p class="lead">
+            练习与模考中答错的题自动进来，重练全对自动消错。
+            错题重练一组最多 20 题，先消灭最高频的那几道。
+          </p>
+        </div>
+        <div class="btn-row" style="margin-bottom:16px;">
+          <button type="button" class="btn btn-primary" id="mistake-start">开始错题重练</button>
+        </div>
+        <div class="mistake-list" id="mistake-list"></div>
+      </div>
+    </section>
+
+    <!-- 掌握度 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">MASTERY</p>
+          <h2>专题掌握度</h2>
+          <p class="lead">按「全对题数 / 已练题数」统计，答错的题同时进入错题本。数据只存本机。</p>
+        </div>
+        <div class="mastery-list" id="mastery-list"></div>
       </div>
     </section>
 
@@ -112,7 +197,7 @@
           <div class="step">
             <div>
               <h3>归因打标</h3>
-              <p>给每道错题贴一个标签：<span class="tag tag-red">知识漏洞</span> <span class="tag tag-gold">方法缺失</span> <span class="tag">非知识性</span>。知识漏洞回「知识体系」补考点；方法缺失背模板；非知识性靠计算纪律。</p>
+              <p>给每道错题贴一个标签：<span class="tag tag-red">知识漏洞</span> <span class="tag tag-gold">方法缺失</span> <span class="tag">非知识性</span>。知识漏洞回「知识地图」补考点；方法缺失背模板；非知识性靠计算纪律。</p>
             </div>
           </div>
           <div class="step">
@@ -130,7 +215,7 @@
           <div class="step">
             <div>
               <h3>月度清零</h3>
-              <p>每月末统计错因分布：若「非知识性」占比超过 20%，下月主攻计算纪律而非刷新题；若「知识漏洞」集中在某专题，回 <a href="system.html">知识体系</a> 重过该专题。</p>
+              <p>每月末统计错因分布：若「非知识性」占比超过 20%，下月主攻计算纪律而非刷新题；若「知识漏洞」集中在某专题，回 <a href="system.html">知识地图</a> 重过该专题。</p>
             </div>
           </div>
         </div>
@@ -219,8 +304,10 @@
         <div>
           <div class="footer-title">站内导航</div>
           <p><a href="index.html">首页</a><br>
-          <a href="system.html">知识体系</a><br>
+          <a href="system.html">知识地图</a><br>
           <a href="strategy.html">满分策略</a><br>
+          <a href="training.html">专项训练</a><br>
+          <a href="mock.html">限时模考</a><br>
           <a href="resources.html">资料站</a></p>
         </div>
         <div>
@@ -236,6 +323,10 @@
   </footer>
 
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/bank.js" defer></script>
+  <script src="assets/js/mock-paper.js" defer></script>
+  <script src="assets/js/knowledge.js" defer></script>
   <script src="assets/js/quiz.js" defer></script>
   <script src="assets/js/progress.js" defer></script>
 </body>
