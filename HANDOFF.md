@@ -1,16 +1,16 @@
 # 维护与交接手册 · 高考数学满分宝典
 
 > 面向下一位维护者。先读本文，再读 `README.md` / `DESIGN.md` / `PROGRESS.md`。
-> 最后更新：2026-12-18
+> 最后更新：2026-12-19
 
 ## 1. 一分钟了解
 
 - **项目**：高考数学满分宝典，零构建纯静态网站，无后端、无依赖。
-- **页面**：`index.html` / `system.html`（知识地图）/ `strategy.html` / `training.html`（专项训练）/ `mock.html`（限时模考）/ `resources.html` / `404.html`。
+- **页面**：`index.html` / `system.html`（知识地图）/ `strategy.html` / `training.html`（专项训练）/ `mock.html`（限时模考 200 套）/ `resources.html` / `404.html`。
 - **样式**：`assets/css/styles.css`（单文件设计系统，令牌在顶部 `:root`，v1.1 组件在第 21 节）。
-- **脚本**：`site.js`（导航）、`core.js`（GK 命名空间/存储/判分工具）、`bank.js`（77 题题库）、`mock-paper.js`（19 题模考卷）、`knowledge.js`（39 考点 + 地图填充）、`quiz.js`（三模式练习引擎）、`mock.js`（模考引擎）、`progress.js`（进度清单）。
-- **题库**：`bank.js` 的 `window.GK_BANK` 数组（77 题：单选 + 多选，覆盖 39 考点）；模考卷在 `mock-paper.js` 的 `window.GK_MOCK`（19 题，含 5 道解答题评分点）。
-- **静态检查**：`tools/check.py`（Python 3，无第三方库）。
+- **脚本**：`site.js`（导航）、`core.js`（GK 命名空间/存储/判分工具）、`bank.js`（120 题题库）、`mock-paper.js`（手写参考卷 19 题）、`knowledge.js`（39 考点 + 地图填充）、`quiz.js`（三模式练习引擎）、`mock.js`（模考引擎）、`progress.js`（进度清单）；组卷层 `paper-pool.js`（模板展开）+ `paper.js`（200 套确定性组卷）+ `paper-tpl-a..e/s.js`（126 个模板）。
+- **题库**：`bank.js` 的 `window.GK_BANK` 数组（120 题：单选 + 多选，覆盖 39 考点）；手写参考卷在 `mock-paper.js` 的 `window.GK_MOCK`（19 题，含 5 道解答题评分点，也是组卷题池的一部分）；参数化题目在 `paper-tpl-*.js` 的 `window.GK_TEMPLATES`（126 模板 → 1632 实例）。
+- **静态检查**：`tools/check.py`（页面）+ `tools/check_papers.py`（200 套组卷，底层 `tools/jsharness.js` 走 cscript/JScript，Python 3 无第三方库）。
 - **部署**：GitHub Pages，`.github/workflows/deploy.yml`（纯上传，无构建步骤）。
 - **数据存储**：浏览器 `localStorage`，键名前缀 `gkbaodian:`（清单见第 5.1 节）。
 
@@ -30,12 +30,15 @@ python -m http.server 8046 --bind 127.0.0.1
 ### 验证命令
 
 ```bash
-python tools/check.py    # 退出码 0 = 通过
+python tools/check.py          # 页面静态检查，退出码 0 = 通过
+python tools/check_papers.py   # 200 套组卷校验，退出码 0 = 通过
 ```
 
-检查项：页面结构（lang/viewport/title/skip-link/导航/页脚）、站内链接与锚点存在性、**相对路径强制**（拦截以 `/` 开头的站内链接）、资源引用存在性、JS 括号配平、无障碍（alt、按钮可访问名称）、CSS 关键类与括号配平、部署必需文件（`.nojekyll`、workflow 等）。
+`check.py` 检查项：页面结构（lang/viewport/title/skip-link/导航/页脚）、站内链接与锚点存在性、**相对路径强制**（拦截以 `/` 开头的站内链接）、资源引用存在性、JS 括号配平、无障碍（alt、按钮可访问名称）、CSS 关键类与括号配平、部署必需文件（`.nojekyll`、workflow 等）。
 
-**提交前至少跑一次 `python tools/check.py`。**
+`check_papers.py` 检查项：模板层（总数与分型下限、组合/实例 ≥ 12、kp 命中 39 考点、展开无 TERR/PERR）、200 套 × 19 题结构与 150 分分值序列、**前 60 套两两零重复（硬断言）**、前 60 套蓝图（专题配比/多选互异/解答槽位）、确定性（两遍逐字节一致）。61–200 套的重复只作统计展示。
+
+**提交前至少跑一次 `python tools/check.py`；动了题池或组卷相关文件必须再跑 `python tools/check_papers.py`。**
 
 ## 3. 部署
 
@@ -95,16 +98,53 @@ python tools/check.py    # 退出码 0 = 通过
 4. `kp` 必须存在于 `knowledge.js` 的 `GK_KPS`，否则考点筛选/地图题数会漏计；新增考点要同时改 `knowledge.js` 与 `system.html` 对应表格行。
 5. 数学表达式用 Unicode + `<sup>/<sub>`，不引入 KaTeX；行内包 `.mono`。
 6. 新题写完后：起本地服务器 → 打开 `training.html` → 用筛选选中该考点开组，确认新题出现且判分/讲解正确；再看 `system.html` 该考点「题数」是否 +1。
-7. 题量数字散落在文案里（首页、README、PROGRESS 的「77 题」「39 考点」）——**改题量后全局搜索同步更新**。
+7. 题量数字散落在文案里（首页、README、PROGRESS 的「120 题」「39 考点」「200 套」）——**改题量后全局搜索同步更新**（`system.html` 覆盖条等 `data-count-*` 由 JS 自动填充，不用改）。
 
-### 4.2 修改进度清单（`training.html` + `progress.js`）
+### 4.2 新增/修改组卷模板（`assets/js/paper-tpl-*.js`）
+
+200 套模考卷不是静态数据，而是「蓝图 + 种子 → `paper.js` 的 `build(id)`」确定性组卷；题目来自 `paper-tpl-*.js` 的 `window.GK_TEMPLATES` 模板（126 个 → 1632 实例）。改模板后必须跑 `python tools/check_papers.py`。
+
+模板结构（客观题，single/multi/fill 同构）：
+
+```js
+{ id: "tc-01", type: "single", topic: "T7", kp: "set-ops", diff: 1,
+  vars: [["n", [2, 3, 4, 5]], ["a", [1, 2, 3]]],        // 参数域：组合数 = 各域长度之积
+  stem: "…<span class='mono'>{{n}}</span>…",            // {{expr}} 占位
+  options: ["…", "…", "…", "…"],                        // 纯数值选项需逐组合互异
+  answer: [0],                                           // 正确下标；multi ≥ 2 项且 ≤3 项
+  explain: "…{{a*n}}…" }                                // answerExpr 必须以 {{expr}} 出现在正确选项
+```
+
+硬规则（`paper-pool.js` 展开时逐条校验，违反即 PERR/TERR）：
+
+1. **`evalExpr` 只认 `数字 / 参数 / + - * / ( )`**（支持一元负号），且每个 `{{expr}}` 对**每个组合必须求值为整数**。除法不能直接写进表达式（除非恒整数）——分式拆成文本里两个独立占位，如 `<span class='mono'>{{p*p}}/{{u}}</span>`。
+2. 每模板**参数组合 ≥ 12、实例 ≥ 12**；纯数值选项在同一组合内互异。
+3. `kp` 必须逐字取自 `knowledge.js` 的 39 考点；`topic` 用 T1–T7。
+4. 新增模板放对应类型文件（单选 a/c、多选 d、填空 e、解答 s），挂具 `jsharness.js` 会自动加载 `paper-tpl-*.js`，无需改挂具；但 **`mock.html` 与 `training.html` 要手动加 `<script>` 标签**（新增文件时）。
+5. 答案与讲解里的数值必须用 `{{}}` 从参数推导，**不要手写常数**（换参数就错）。
+
+解答题模板（`type: "solve"`，`paper-tpl-s.js`）额外字段：
+
+```js
+{ id: "ts-07", type: "solve", topic: "T3", kp: "solid-geom", diff: 2,
+  vars: [["n", [3, 4, 5, 6]]],
+  stem: "…", max: 15,                    // 必须 ∈ {13, 15, 17}
+  points: [{ t: "…", s: 4 }, { t: "…", s: 6 }, { t: "…", s: 5 }],  // 各 s > 0 且和 = max
+  ref: "参考解答文本（非空）" }
+```
+
+槽位供给红线：**各分值档的模板实例数必须大于前 60 套的消耗量**（13 分 × 60、15 分 × 120、17 分 × 120），否则 `pick()` 放宽链会破坏解答专题匹配断言。当前配比：13 分 6 模板、15 分 11 模板、17 分 12 模板——**加卷或加槽位前先算账**。
+
+常见报错定位：`check_papers.py` 输出 `× 模板展开失败: <id>: …` 直接指向模板；需要精确行号时把文件读成 UTF-16 副本跑 `cscript`，或看挂具输出的 `TERR|<id>|<msg>` / `PERR|<msg>` 行。
+
+### 4.3 修改进度清单（`training.html` + `progress.js`）
 
 - 清单项在 `training.html` 的 `input[data-task]` 复选框（24 项，六大组），`data-task` 是稳定键。
 - **不要复用或改写已有 `data-task` 值**——用户本地已存勾选状态，改键等于清空他人进度；要改文案可以，改键不行。
 - 新增任务直接追加 checkbox，进度条分母由 JS 自动统计。
 - 清空逻辑带 `confirm()`，不要去掉确认框。
 
-### 4.3 修改知识地图（`system.html` + `knowledge.js`）
+### 4.4 修改知识地图（`system.html` + `knowledge.js`）
 
 - 考点表是静态 HTML 行：`<tr><td>考点名</td>…<td class="mono" data-count-kp="考点键">—</td><td><a href="training.html?topic=…&kp=…">去练题 →</a></td></tr>`。
 - **题数与覆盖条由 `knowledge.js` 自动填充**（`data-count-kp` / `data-count-total` / `data-count-coverage`），不要手写数字。
@@ -113,7 +153,7 @@ python tools/check.py    # 退出码 0 = 通过
 - 每个专题的 `<details>` 内专题名保持 `h3`（标题层级不跳级）。
 - 分值地图表格的占比是估算值，改动时保留「估算、非题号预测」的免责说明。
 
-### 4.4 修改站点文案 / 导航
+### 4.5 修改站点文案 / 导航
 
 - **六链接**导航（首页/知识地图/满分策略/专项训练/限时模考/资料站）在**每个页面**的 `<header>` 里（纯静态无模板，改导航要改 7 处）；当前页高亮由 `site.js` 按文件名打 `aria-current`，新页面无需改 JS，**不要在 HTML 里手写 `aria-current`**（会重复打标）。
 - 页脚同理，每个页面一份；页脚栏目标题用 `<div class="footer-title">`，**不要改回 `<h4>`**（会造成标题跳级）。
@@ -161,6 +201,7 @@ python tools/check.py    # 退出码 0 = 通过
 | --- | --- |
 | 任意 | `python tools/check.py` |
 | JS（题库/判分/清单/模考） | 起服 → 浏览器跑一遍专项训练全流程 + 一遍模考交卷 + 刷新确认持久化 |
+| 题池/组卷（`bank.js`、`paper*.js`、`paper-tpl-*`） | `python tools/check_papers.py` 退出码 0（含前 60 套零重复断言） |
 | HTML 结构/文案 | 浏览器巡检该页 + 控制台 0 错误 |
 | CSS/颜色 | Lighthouse a11y（深浅两套主题都要，见下） |
 
@@ -171,7 +212,7 @@ python tools/check.py    # 退出码 0 = 通过
 1. 系统为深色时直接对页面跑 Lighthouse（accessibility 应为 100）。
 2. 浅色验证：在 DevTools 控制台注入浅色令牌覆盖（把 `:root` 的浅色变量连同 `--btn-*` 一起写进 `html:root` 的 style），再跑一次，完事移除。
 
-失败项以 `color-contrast` 和 `heading-order` 最常见，处理方式见 4.3 与第 6 节。
+失败项以 `color-contrast` 和 `heading-order` 最常见，处理方式见 4.4 与第 6 节。
 
 ### 7.3 交互回归清单（专项训练 + 限时模考）
 
@@ -188,10 +229,12 @@ python tools/check.py    # 退出码 0 = 通过
 
 限时模考：
 
+- 选卷：200 套列表分档筛选（基础/标准/挑战/压轴）与状态筛选；`?paper=137` 深链聚焦该卷卡片。
 - 开考 → 倒计时走动 → 答题卡 19 格 → 点选/填空/评分点勾选均即时保存。
 - 刷新页面 → 「继续未完成的考试」→ 恢复题位、作答与剩余时间。
 - 交卷（confirm）→ 成绩环 + 分专题得分率 + 失分明细 + 错题入库 + 最佳分记录。
 - 报告里「练同类题」深链 → 专项训练带筛选开组。
+- 改题池后：`python tools/check_papers.py` 全绿（零重复/蓝图/确定性）。
 
 ## 8. 常见问题
 
@@ -239,9 +282,10 @@ python tools/check.py    # 退出码 0 = 通过
 ## 9. 交接检查清单
 
 - [ ] `python tools/check.py` 退出码 0。
+- [ ] 改动题池/组卷后 `python tools/check_papers.py` 退出码 0（前 60 套零重复断言在内）。
 - [ ] 本地起服，7 页控制台 0 错误，导航高亮正确。
 - [ ] 专项训练全流程（筛选/深链/每日一练/错题重练/掌握度/清单持久化/清空）可用。
-- [ ] 限时模考全流程（开考/作答/刷新续考/交卷判分/报告/错题入库）可用。
+- [ ] 限时模考全流程（选卷筛选/开考/作答/刷新续考/交卷判分/报告/错题入库）可用。
 - [ ] Lighthouse 深浅双主题 a11y = 100。
 - [ ] `sitemap.xml` 的 `USERNAME` 已替换为真实地址。
 - [ ] GitHub Pages 已开启（Actions 或分支直发二选一），线上冒烟通过。
@@ -250,9 +294,9 @@ python tools/check.py    # 退出码 0 = 通过
 
 ## 10. 当前仓库状态
 
-- 版本：v1.1。
-- 内容：7 页；题库 77 题（39 考点全覆盖）+ 模考卷 19 题（150 分）；进度清单 24 项。
-- 验证：check.py PASS（0/0，7 页）；7 页 Lighthouse a11y/best-practices/seo 深浅双主题全 100；专项训练与模考交互回归全通过（详见 PROGRESS.md）。
-- 文档：`README.md`、`DESIGN.md`、`PROGRESS.md`、`HANDOFF.md` 已同步 v1.1。
+- 版本：v1.2。
+- 内容：7 页；专项题库 120 题（39 考点全覆盖）+ 手写参考卷 19 题 + **200 套组卷模板 126 个（1632 实例）**；进度清单 24 项。
+- 验证：check.py PASS（0/0，7 页）；check_papers.py PASS（前 60 套零重复 / 蓝图 / 确定性）；7 页 Lighthouse a11y/best-practices/seo 深浅双主题全 100（14 次审计）；专项训练与模考交互回归全通过（详见 PROGRESS.md）。
+- 文档：`README.md`、`DESIGN.md`、`PROGRESS.md`、`HANDOFF.md` 已同步 v1.2。
 - Git：本地仓库已初始化并提交（见 `git log`）。
-- 已知待办：GitHub Pages 实跑、`sitemap` 占位符替换、题库继续扩容（P0/P1 清单见 PROGRESS.md 第 6 节）。
+- 已知待办：GitHub Pages 实跑、`sitemap` 占位符替换、题库薄弱考点继续扩容（P0/P1 清单见 PROGRESS.md 第 6 节）。

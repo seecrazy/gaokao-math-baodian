@@ -382,6 +382,12 @@
     (window.GK_MOCK || []).forEach(function (q) {
       if (q.type === "single" || q.type === "multi") lookup[q.id] = q;
     });
+    /* v1.2：模考卷里的参数化模板实例（paper-pool.js 展开的 GK_POOL_INDEX） */
+    var poolIndex = window.GK_POOL_INDEX || {};
+    Object.keys(poolIndex).forEach(function (id) {
+      var q = poolIndex[id];
+      if (q.type === "single" || q.type === "multi") lookup[id] = q;
+    });
     var list = ids
       .map(function (id) { return lookup[id]; })
       .filter(Boolean)

@@ -31,7 +31,8 @@
     stats: "gkbaodian:stats:v1",
     mockBest: "gkbaodian:mock-best",
     mockAttempts: "gkbaodian:mock-attempts",
-    mockSession: "gkbaodian:mock-session:v1"
+    mockSession: "gkbaodian:mock-session:v1",
+    mockScores: "gkbaodian:mock-scores:v1"
   };
 
   function readJSON(key, fallback) {

@@ -1,0 +1,146 @@
+/* 高考数学满分宝典 · 参数化模板 · 单选 T4 概率统计 + T5 三角 + T6 数列（v1.2）
+   数据文件：注入 window.GK_TEMPLATES，由 paper-pool.js 统一展开。 */
+(function () {
+  "use strict";
+
+  window.GK_TEMPLATES = (window.GK_TEMPLATES || []).concat([
+    /* ---------- T4 · tc-01 古典概型（取到正品） ---------- */
+    { id: "tc-01", type: "single", topic: "T4", kp: "prob-classical", diff: 1,
+      vars: [["n", [11, 13, 15, 17]], ["m", [2, 3, 4]]],
+      stem: "某批产品共 <span class='mono'>{{n}}</span> 件，其中 <span class='mono'>{{m}}</span> 件次品，其余为正品。从中任取 1 件，取到正品的概率为（　）",
+      options: ["{{n-m}}/{{n}}", "{{m}}/{{n}}", "{{m+1}}/{{n}}", "{{n-m-1}}/{{n}}"],
+      answer: [0],
+      answerExpr: "n-m",
+      explain: "古典概型：概率 = 正品数 ÷ 总数 <span class='mono'>= ({{n}} − {{m}})/{{n}} = {{n-m}}/{{n}}</span>。易错点是把「次品数」当分子——题目问的是正品，分子应为 <span class='mono'>n − m</span>。" },
+    /* ---------- T4 · tc-02 条件概率与独立性 ---------- */
+    { id: "tc-02", type: "single", topic: "T4", kp: "prob-cond", diff: 2,
+      vars: [["n", [5, 10, 20]], ["k", [1, 2]], ["m", [3, 4]]],
+      stem: "甲射击命中率为 <span class='mono'>{{k}}/{{n}}</span>，乙射击命中率为 <span class='mono'>{{m}}/{{n}}</span>，两人射击相互独立。已知乙命中，则甲命中的概率为（　）",
+      options: ["{{k}}/{{n}}", "{{m}}/{{n}}", "{{k+m}}/{{n}}", "{{k+m+1}}/{{n}}"],
+      answer: [0],
+      answerExpr: "k",
+      explain: "独立事件满足 <span class='mono'>P(甲|乙) = P(甲)</span>：乙是否命中不影响甲，故所求概率就是甲自身的命中率 <span class='mono'>{{k}}/{{n}}</span>。条件概率公式 <span class='mono'>P(甲|乙) = P(甲∩乙)/P(乙) = ({{k}}/{{n}}·{{m}}/{{n}})/({{m}}/{{n}}) = {{k}}/{{n}}</span>，约分后与 <span class='mono'>P(甲)</span> 相同——这正是独立性的定义。" },
+    /* ---------- T4 · tc-03 分布列的期望 ---------- */
+    { id: "tc-03", type: "single", topic: "T4", kp: "dist-list", diff: 2,
+      vars: [["a", [6, 10, 14, 18]], ["b", [2, 6, 10]]],
+      stem: "随机变量 <span class='mono'>X</span> 的分布列为 <span class='mono'>P(X = a) = 1/4，P(X = b) = 1/4，P(X = 0) = 1/2</span>（其中 <span class='mono'>a = {{a}}，b = {{b}}</span>），则 <span class='mono'>E(X) =</span>（　）",
+      options: ["{{(a+b)/4}}", "{{(a+b)/2}}", "{{a+b}}", "{{(a+b)/4+1}}"],
+      answer: [0],
+      answerExpr: "(a+b)/4",
+      explain: "期望 = 各值 × 概率求和：<span class='mono'>E(X) = a×1/4 + b×1/4 + 0×1/2 = (a + b)/4 = ({{a}} + {{b}})/4 = {{(a+b)/4}}</span>。0 的概率再大也不贡献期望，只把 <span class='mono'>a、b</span> 的权重各算 1/4。" },
+    /* ---------- T4 · tc-04 超几何分布的期望 ---------- */
+    { id: "tc-04", type: "single", topic: "T4", kp: "dist-model", diff: 3,
+      vars: [["p", [2, 3, 4]], ["q", [2, 3]], ["r", [3, 4]]],
+      stem: "一批产品共 <span class='mono'>N = {{p*r}}</span> 件，其中次品 <span class='mono'>M = {{p*q}}</span> 件。从中不放回任取 <span class='mono'>r = {{r}}</span> 件，次品件数 <span class='mono'>X</span> 服从超几何分布，则 <span class='mono'>E(X) =</span>（　）",
+      options: ["{{q}}", "{{q+1}}", "{{q+2}}", "{{q+3}}"],
+      answer: [0],
+      answerExpr: "q",
+      explain: "超几何分布期望 <span class='mono'>E(X) = nM/N</span>（<span class='mono'>n</span> 为抽取件数）。代入 <span class='mono'>E = {{r}}×{{p*q}}/{{p*r}}</span>，约去 <span class='mono'>p</span> 与 <span class='mono'>r</span> 得 <span class='mono'>E = {{q}}</span>。不放回抽取的期望公式与二项分布同形——都是「抽样件数 × 次品率」。" },
+    /* ---------- T4 · tc-05 平均数（对称数据） ---------- */
+    { id: "tc-05", type: "single", topic: "T4", kp: "stat-data", diff: 1,
+      vars: [["n", [4, 6, 8, 10]], ["m", [1, 2, 3]]],
+      stem: "一组数据为 <span class='mono'>{{n-m}}、{{n}}、{{n}}、{{n+m}}</span>，则这组数据的平均数为（　）",
+      options: ["{{n}}", "{{n+1}}", "{{n+2}}", "{{n+3}}"],
+      answer: [0],
+      answerExpr: "n",
+      explain: "求和：<span class='mono'>(n−m) + n + n + (n+m) = 4n</span>，正负 <span class='mono'>m</span> 恰好抵消，平均数 <span class='mono'>= 4n/4 = {{n}}</span>。对称数据的平均数往往就是中间值，先观察结构再动笔。" },
+    /* ---------- T4 · tc-06 频率分布表的样本容量 ---------- */
+    { id: "tc-06", type: "single", topic: "T4", kp: "stat-chart", diff: 1,
+      vars: [["n", [4, 6, 8, 10]], ["m", [1, 2, 3]], ["k", [5, 10]]],
+      stem: "某样本的频率分布表中，第一、二、三组的频数分别为 <span class='mono'>{{n}}</span>、<span class='mono'>{{m}}</span>、<span class='mono'>{{k}}</span>，其余组频数为 0，则样本容量为（　）",
+      options: ["{{n+m+k}}", "{{n+m+k+1}}", "{{n+m+k+2}}", "{{n+m+k+3}}"],
+      answer: [0],
+      answerExpr: "n+m+k",
+      explain: "样本容量 = 各组频数之和 <span class='mono'>= {{n}} + {{m}} + {{k}} = {{n+m+k}}</span>。频率分布表中「频数之和 = 样本容量、频率之和 = 1」是两个恒等式，别与频率混用。" },
+    /* ---------- T4 · tc-07 独立性检验 K² ---------- */
+    { id: "tc-07", type: "single", topic: "T4", kp: "stat-case", diff: 2,
+      vars: [["b", [1, 2, 3, 4]], ["t", [1, 2, 4]]],
+      stem: "为研究某因素是否影响产品合格率，采集数据得 <span class='mono'>2×2</span> 列联表（行：甲、乙两组；列：合格、不合格）：甲组合格 <span class='mono'>{{3*b*t}}</span> 件、不合格 <span class='mono'>{{b*t}}</span> 件；乙组合格 <span class='mono'>{{b*t}}</span> 件、不合格 <span class='mono'>{{3*b*t}}</span> 件。样本容量 <span class='mono'>n = {{8*b*t}}</span>，则 <span class='mono'>K²</span> 的观测值为（　）",
+      options: ["{{2*b*t}}", "{{2*b*t+1}}", "{{2*b*t+2}}", "{{2*b*t+3}}"],
+      answer: [0],
+      answerExpr: "2*b*t",
+      explain: "<span class='mono'>K² = n(ad − bc)² / [(a+b)(c+d)(a+c)(b+d)]</span>。本题 <span class='mono'>ad − bc = {{3*b*t}}×{{3*b*t}} − {{b*t}}×{{b*t}} = {{8*b*t*b*t}}</span>，四个边缘和均为 <span class='mono'>{{4*b*t}}</span>，故分母 <span class='mono'>= ({{4*b*t}})⁴</span>。代入：<span class='mono'>K² = {{8*b*t}}×({{8*b*t*b*t}})²/({{4*b*t}})⁴ = {{2*b*t}}</span>。列联表题先算「对角线差」，再核对四个边缘和。" },
+    /* ---------- T4 · tc-08 古典概型（至少一次的补集） ---------- */
+    { id: "tc-08", type: "single", topic: "T4", kp: "prob-classical", diff: 3,
+      vars: [["n", [5, 6, 7, 8]], ["m", [2, 3, 4]]],
+      stem: "袋中有 <span class='mono'>{{n}}</span> 个球，其中 <span class='mono'>{{m}}</span> 个红球。不放回任取 2 个球，则「至少取到 1 个红球」的取法共有（　）种",
+      options: ["{{m*(2*n-m-1)/2}}", "{{m*(2*n-m-1)/2+1}}", "{{m*(2*n-m-1)/2+2}}", "{{m*(2*n-m-1)/2+3}}"],
+      answer: [0],
+      answerExpr: "m*(2*n-m-1)/2",
+      explain: "正难则反：至少 1 红 = 总取法 − 全白取法 <span class='mono'>= C({{n}},2) − C({{n-m}},2)</span>。展开 <span class='mono'>= [n(n−1) − (n−m)(n−m−1)]/2 = [2nm − m² − m]/2 = m(2n − m − 1)/2 = {{m*(2*n-m-1)/2}}</span>。直接分类「恰 1 红 + 恰 2 红」结果相同，但补集法少算一半。" },
+
+    /* ---------- T5 · tc-09 和角公式辨析 ---------- */
+    { id: "tc-09", type: "single", topic: "T5", kp: "tri-identity", diff: 1,
+      vars: [["m", [2, 3, 4, 5]], ["n", [4, 5, 6]]],
+      stem: "已知 <span class='mono'>tanα = {{m}}</span>，<span class='mono'>tanβ = {{n}}</span>，则 <span class='mono'>tan(α + β) =</span>（　）",
+      options: ["{{m+n}}/(1 − {{m*n}})", "{{m+n}}/(1 + {{m*n}})", "{{m-n}}/(1 − {{m*n}})", "{{m*n-1}}/{{m+n}}"],
+      answer: [0],
+      answerExpr: "m+n",
+      explain: "和角公式 <span class='mono'>tan(α+β) = (tanα + tanβ)/(1 − tanαtanβ) = ({{m}} + {{n}})/(1 − {{m}}×{{n}}) = {{m+n}}/(1 − {{m*n}})</span>。分母的符号是 1 减，写成 1 加就变成 <span class='mono'>tan(α−β)</span> 了；分子写成差则是把正负号记混。" },
+    /* ---------- T5 · tc-10 正弦定理求边 ---------- */
+    { id: "tc-10", type: "single", topic: "T5", kp: "tri-solve", diff: 2,
+      vars: [["R", [6, 8, 10, 12]], ["t", [1, 2, 3]]],
+      stem: "在 <span class='mono'>△ABC</span> 中，外接圆半径为 <span class='mono'>R = {{R}}</span>，且角 <span class='mono'>A</span> 满足 <span class='mono'>sinA = {{t}}/4</span>，则边 <span class='mono'>a =</span>（　）",
+      options: ["{{R*t/2}}", "{{R*t}}", "{{R*t/2+1}}", "{{R*t/2+2}}"],
+      answer: [0],
+      answerExpr: "R*t/2",
+      explain: "正弦定理 <span class='mono'>a/sinA = 2R</span>，故 <span class='mono'>a = 2R·sinA = 2×{{R}}×{{t}}/4 = {{R*t/2}}</span>。易错是把 <span class='mono'>2R</span> 写成 <span class='mono'>R</span>（漏乘 2）或把 <span class='mono'>sinA</span> 的分母 4 丢掉。" },
+    /* ---------- T5 · tc-11 三角函数图像与 y 轴交点 ---------- */
+    { id: "tc-11", type: "single", topic: "T5", kp: "tri-graph", diff: 2,
+      vars: [["A", [2, 4, 6, 8]], ["w", [1, 2, 3]]],
+      stem: "函数 <span class='mono'>f(x) = {{A}}sin({{w}}x + π/6)</span> 的图像与 <span class='mono'>y</span> 轴交点的纵坐标为（　）",
+      options: ["{{A/2}}", "{{A/2+1}}", "{{A/2+2}}", "{{A/2+3}}"],
+      answer: [0],
+      answerExpr: "A/2",
+      explain: "与 <span class='mono'>y</span> 轴交点即 <span class='mono'>x = 0</span> 处：<span class='mono'>f(0) = {{A}}sin(π/6) = {{A}}×1/2 = {{A/2}}</span>。相位 <span class='mono'>ω</span> 在 <span class='mono'>x = 0</span> 时不参与取值，只决定图像的横向伸缩——代入求值先看清楚哪个变量起作用。" },
+    /* ---------- T5 · tc-12 三角形面积 ---------- */
+    { id: "tc-12", type: "single", topic: "T5", kp: "tri-app", diff: 2,
+      vars: [["a", [4, 8, 12, 16, 20, 24]], ["b", [3, 5]]],
+      stem: "在 <span class='mono'>△ABC</span> 中，<span class='mono'>a = {{a}}</span>，<span class='mono'>b = {{b}}</span>，<span class='mono'>C = 30°</span>，则 <span class='mono'>△ABC</span> 的面积为（　）",
+      options: ["{{a*b/4}}", "{{a*b/4+1}}", "{{a*b/4+2}}", "{{a*b/4+3}}"],
+      answer: [0],
+      answerExpr: "a*b/4",
+      explain: "两边夹一角的面积公式 <span class='mono'>S = ½ab·sinC = ½×{{a}}×{{b}}×sin30° = ½×{{a}}×{{b}}×1/2 = {{a*b/4}}</span>。<span class='mono'>sin30° = 1/2</span> 别与 <span class='mono'>cos30° = √3/2</span> 记混，分母就会出错。" },
+    /* ---------- T5 · tc-13 余弦定理的整数解（C = 60°） ---------- */
+    { id: "tc-13", type: "single", topic: "T5", kp: "tri-solve", diff: 3,
+      vars: [["p", [2, 3, 4, 5]], ["q", [1, 2, 3]]],
+      stem: "在 <span class='mono'>△ABC</span> 中，<span class='mono'>C = 60°</span>，两边为 <span class='mono'>a = {{p*(p+2*q)}}</span>、<span class='mono'>b = {{q*(2*p+q)}}</span>，则第三边 <span class='mono'>c =</span>（　）",
+      options: ["{{p*p+p*q+q*q}}", "{{p*p+p*q+q*q+1}}", "{{p*p+p*q+q*q+2}}", "{{p*p+p*q+q*q+3}}"],
+      answer: [0],
+      answerExpr: "p*p+p*q+q*q",
+      explain: "余弦定理 <span class='mono'>c² = a² + b² − 2ab·cos60° = a² + b² − ab</span>。代入 <span class='mono'>a = {{p*(p+2*q)}}、b = {{q*(2*p+q)}}</span> 展开化简（交叉项合并）得 <span class='mono'>c² = (p² + pq + q²)²</span>，故 <span class='mono'>c = p² + pq + q² = {{p*p+p*q+q*q}}</span>。这组 <span class='mono'>a、b</span> 恰使 <span class='mono'>a² − ab + b²</span> 为完全平方——考场上直接算 <span class='mono'>c²</span> 再开方即可。" },
+
+    /* ---------- T6 · tc-14 等比数列基本量 ---------- */
+    { id: "tc-14", type: "single", topic: "T6", kp: "seq-ap-gp", diff: 1,
+      vars: [["a", [1, 2, 3, 4]], ["b", [2, 3, 4]]],
+      stem: "等比数列 <span class='mono'>{aₙ}</span> 中，首项 <span class='mono'>a₁ = {{a}}</span>，公比 <span class='mono'>q = {{b}}</span>，则 <span class='mono'>a₃ =</span>（　）",
+      options: ["{{a*b*b}}", "{{a*b*b+1}}", "{{a*b*b+2}}", "{{a*b*b+3}}"],
+      answer: [0],
+      answerExpr: "a*b*b",
+      explain: "等比通项 <span class='mono'>aₙ = a₁qⁿ⁻¹</span>，故 <span class='mono'>a₃ = {{a}}×{{b}}² = {{a*b*b}}</span>。指数是 <span class='mono'>n − 1 = 2</span> 而不是 3——「第 3 项乘 2 次公比」是等比数列第一易错点。" },
+    /* ---------- T6 · tc-15 等差数列求和 ---------- */
+    { id: "tc-15", type: "single", topic: "T6", kp: "seq-ap-gp", diff: 2,
+      vars: [["n", [3, 5, 7]], ["a", [1, 2, 3]], ["d", [2, 4]]],
+      stem: "等差数列 <span class='mono'>{aₙ}</span> 中，首项 <span class='mono'>a₁ = {{a}}</span>，公差 <span class='mono'>d = {{d}}</span>，则前 <span class='mono'>n = {{n}}</span> 项和 <span class='mono'>Sₙ =</span>（　）",
+      options: ["{{n*(2*a+(n-1)*d)/2}}", "{{n*(2*a+(n-1)*d)/2+1}}", "{{n*(2*a+(n-1)*d)/2+2}}", "{{n*(2*a+(n-1)*d)/2+3}}"],
+      answer: [0],
+      answerExpr: "n*(2*a+(n-1)*d)/2",
+      explain: "求和公式 <span class='mono'>Sₙ = na₁ + n(n−1)d/2 = [2a₁ + (n−1)d]·n/2</span>。代入 <span class='mono'>a₁ = {{a}}、d = {{d}}、n = {{n}}</span>：<span class='mono'>[{{2*a}} + {{(n-1)*d}}]×{{n}}/2 = {{n*(2*a+(n-1)*d)/2}}</span>。先算中括号内的 <span class='mono'>2a₁ + (n−1)d</span> 再乘 <span class='mono'>n</span> 除 2，顺序错容易多除一次。" },
+    /* ---------- T6 · tc-16 裂项相消求和 ---------- */
+    { id: "tc-16", type: "single", topic: "T6", kp: "seq-sum", diff: 3,
+      vars: [["t", [1, 2, 3, 4]], ["k", [3, 4, 5]]],
+      stem: "数列 <span class='mono'>aₙ = {{t}}n(n+1)</span>，则其前 <span class='mono'>k = {{k}}</span> 项和 <span class='mono'>Sₖ =</span>（　）",
+      options: ["{{t*k*(k+1)*(k+2)/3}}", "{{t*k*(k+1)*(k+2)/3+1}}", "{{t*k*(k+1)*(k+2)/3+2}}", "{{t*k*(k+1)*(k+2)/3+3}}"],
+      answer: [0],
+      answerExpr: "t*k*(k+1)*(k+2)/3",
+      explain: "裂项： <span class='mono'>n(n+1) = [n(n+1)(n+2) − (n−1)n(n+1)]/3</span>，逐项相消得 <span class='mono'>Σn(n+1) = k(k+1)(k+2)/3</span>，再乘系数 <span class='mono'>{{t}}</span>：<span class='mono'>Sₖ = {{t*k*(k+1)*(k+2)/3}}</span>。三个连续整数之积必被 6 整除，除以 3 后仍为整数。" },
+    /* ---------- T6 · tc-17 递推与通项构造 ---------- */
+    { id: "tc-17", type: "single", topic: "T6", kp: "seq-recurrence", diff: 3,
+      vars: [["n", [3, 4, 5, 6]], ["t", [2, 3, 4]]],
+      stem: "数列 <span class='mono'>{aₙ}</span> 满足 <span class='mono'>a₁ = {{t*t}}</span>，且 <span class='mono'>aₙ − aₙ₋₁ = {{2*t-1}} + 2(n−1)</span>（<span class='mono'>n ≥ 2</span>），则 <span class='mono'>a_{{n}} =</span>（　）",
+      options: ["{{(n+t-1)*(n+t-1)}}", "{{(n+t-1)*(n+t-1)+1}}", "{{(n+t-1)*(n+t-1)+2}}", "{{(n+t-1)*(n+t-1)+3}}"],
+      answer: [0],
+      answerExpr: "(n+t-1)*(n+t-1)",
+      explain: "增量 <span class='mono'>aₙ − aₙ₋₁ = {{2*t-1}} + 2(n−1)</span> 随 <span class='mono'>n</span> 依次取 <span class='mono'>{{2*t+1}}、{{2*t+3}}、…</span>，是公差 2 的等差增量，故原数列为完全平方形式。累加验证 <span class='mono'>aₙ = (t + n − 1)²</span>：<span class='mono'>n = 1</span> 时 <span class='mono'>(t)² = {{t*t}} = a₁</span>；相邻差 <span class='mono'>(t+n−1)² − (t+n−2)² = 2(t+n−1) − 1</span>，恰与递推式一致。故 <span class='mono'>a_{{n}} = ({{t}} + {{n}} − 1)² = {{(n+t-1)*(n+t-1)}}</span>。" }
+  ]);
+})();

@@ -118,6 +118,11 @@
   box-sizing: border-box;
 }
 
+/* 类选择器的 display 会盖掉 UA 的 [hidden]{display:none}，这里统一兜底 */
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
@@ -1927,6 +1932,184 @@ table.data .num {
 
   .mock-qcard {
     padding: 18px 16px;
+  }
+}
+
+/* ---------- 22. v1.2：200 套选卷区 ---------- */
+.paper-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.paper-stat {
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.paper-stat b {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--gold-deep);
+  margin: 0 2px;
+}
+
+.paper-stats .btn {
+  margin-left: auto;
+}
+
+.paper-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.paper-filters label {
+  display: grid;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.paper-filters .input {
+  min-width: 168px;
+}
+
+.paper-filters .btn {
+  margin-left: auto;
+}
+
+.paper-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.paper-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 26px 0;
+}
+
+.paper-card {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  text-align: left;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.paper-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.paper-card:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.paper-card.tier-1 {
+  border-left: 3px solid var(--green);
+}
+
+.paper-card.tier-2 {
+  border-left: 3px solid var(--blue);
+}
+
+.paper-card.tier-3 {
+  border-left: 3px solid var(--gold);
+}
+
+.paper-card.tier-4 {
+  border-left: 3px solid var(--red);
+}
+
+.paper-card.is-target {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+.paper-no {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.paper-card.is-done .paper-no {
+  color: var(--blue-deep);
+}
+
+.paper-status {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.paper-status.is-done {
+  color: var(--green-deep);
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.pager-info {
+  font-size: 0.88rem;
+}
+
+.pager .btn.is-current {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue-deep);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .paper-grid {
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  }
+
+  .paper-stats .btn,
+  .paper-filters .btn {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .paper-filters .input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .paper-filters label {
+    width: 100%;
   }
 }
 

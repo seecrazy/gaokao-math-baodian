@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>限时模考 · 19 题 150 分 120 分钟仿真卷 | 高考数学满分宝典</title>
-  <meta name="description" content="新课标Ⅰ卷结构仿真：8 单选 + 3 多选 + 3 填空 + 5 解答，150 分 120 分钟倒计时；客观题自动判分，解答题按评分点自评，失分按考点进入错题本与专项训练。">
+  <title>限时模考 · 200 套全真模拟卷（19 题 150 分 120 分钟）| 高考数学满分宝典</title>
+  <meta name="description" content="200 套新课标Ⅰ卷结构模拟卷，按套号分四档难度可筛选：8 单选 + 3 多选 + 3 填空 + 5 解答，150 分 120 分钟倒计时；客观题自动判分，解答题按评分点自评，失分按考点进入错题本与专项训练。">
   <meta name="theme-color" content="#14293d">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -34,15 +34,16 @@
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumb"><a href="index.html">首页</a> / 限时模考</div>
-        <h1>限时模考 · 19 题 · 150 分 · 120 分钟</h1>
+        <h1>限时模考 · 200 套 · 19 题 · 150 分 · 120 分钟</h1>
         <p class="lead">
-          按新课标Ⅰ卷结构组卷：<strong>8 道单选（40 分）+ 3 道多选（18 分）+ 3 道填空（15 分）+ 5 道解答（77 分）</strong>。
-          计时开考、断点续考、超时自动交卷；客观题自动判分，解答题对照评分点自评，失分点直达专项训练。
+          按新课标Ⅰ卷结构组卷，<strong>200 套全真模拟卷</strong>分四档难度（1–50 基础 / 51–120 标准 / 121–170 挑战 / 171–200 压轴）：
+          <strong>8 道单选（40 分）+ 3 道多选（18 分）+ 3 道填空（15 分）+ 5 道解答（77 分）</strong>。
+          选套开考、计时倒计时、断点续考、超时自动交卷；客观题自动判分，解答题对照评分点自评，失分点直达专项训练。
         </p>
       </div>
     </section>
 
-    <!-- 考前说明 -->
+    <!-- 考前说明 + 选卷 -->
     <section class="section-tight" id="mock-intro">
       <div class="container">
         <div class="section-head">
@@ -52,7 +53,7 @@
         <div class="grid" style="gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
           <div class="card">
             <h3>怎么考</h3>
-            <p>点击「开始考试」后倒计时立即启动，<strong>120 分钟</strong>后自动交卷。刷新页面可继续作答（进度存在本机）；到时间未交卷按已作答内容判分。</p>
+            <p>选一套开考后倒计时立即启动，<strong>120 分钟</strong>后自动交卷。刷新页面可继续作答（进度存在本机）；到时间未交卷按已作答内容判分。</p>
           </div>
           <div class="card">
             <h3>怎么判分</h3>
@@ -64,13 +65,43 @@
           </div>
         </div>
 
-        <div class="btn-row" style="justify-content:center; margin-top:22px;">
-          <button type="button" class="btn btn-gold" id="mock-start">开始考试（120 分钟）</button>
+        <p class="muted" style="text-align:center; margin-top:14px;">
+          建议：找一个完整不受打扰的 120 分钟，选一套严格按考场节奏做；用 <a href="strategy.html#time">时间分配表</a> 卡每道题的时间盒。
+        </p>
+
+        <div class="section-head" style="margin-top:34px;">
+          <p class="eyebrow">200 PAPERS</p>
+          <h2>选一套开考</h2>
+        </div>
+
+        <div class="paper-stats">
+          <span class="paper-stat">已考 <b id="select-done">0</b> / 200 套</span>
+          <span class="paper-stat">全局最佳 <b id="select-best">—</b> 分</span>
           <button type="button" class="btn btn-primary" id="mock-resume" hidden>继续未完成的考试</button>
         </div>
-        <p class="muted" style="text-align:center; margin-top:10px;">
-          建议：找一个完整不受打扰的 120 分钟，严格按考场节奏做；用 <a href="strategy.html#time">时间分配表</a> 卡每道题的时间盒。
-        </p>
+
+        <div class="paper-filters">
+          <label>难度档
+            <select class="input" id="filter-tier">
+              <option value="all">全部难度</option>
+              <option value="1">基础（001–050）</option>
+              <option value="2">标准（051–120）</option>
+              <option value="3">挑战（121–170）</option>
+              <option value="4">压轴（171–200）</option>
+            </select>
+          </label>
+          <label>状态
+            <select class="input" id="filter-status">
+              <option value="all">全部状态</option>
+              <option value="todo">未考</option>
+              <option value="done">已考</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-gold" id="mock-random">随机来一套</button>
+        </div>
+
+        <div class="paper-grid" id="paper-grid"></div>
+        <nav class="pager" id="paper-pager" aria-label="选卷分页"></nav>
       </div>
     </section>
 
@@ -79,7 +110,7 @@
       <div class="container">
         <div class="mock-topbar">
           <span class="mock-timer" id="mock-timer" role="timer" aria-label="剩余时间">02:00:00</span>
-          <span class="mock-exam-meta">19 题 · 150 分 · 答题进度自动保存</span>
+          <span class="mock-exam-meta" id="mock-exam-meta">19 题 · 150 分 · 答题进度自动保存</span>
           <button type="button" class="btn btn-gold" id="mock-submit">交卷</button>
         </div>
 
@@ -105,7 +136,7 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">REPORT</p>
-          <h2>模考报告</h2>
+          <h2>模考报告 <span class="tag tag-gold" id="mock-report-tag" hidden></span></h2>
         </div>
         <div class="score-ring" id="mock-score">0 <small>/ 150</small></div>
         <p class="quiz-score-log" id="mock-score-log" style="text-align:center;"></p>
@@ -118,6 +149,7 @@
 
         <div class="btn-row" style="justify-content:center; margin-top:20px;">
           <button type="button" class="btn btn-gold" id="mock-retry">再考一次</button>
+          <button type="button" class="btn btn-primary" id="mock-back">换一套</button>
           <a class="btn btn-ghost" href="training.html">去练错题</a>
           <a class="btn btn-ghost" href="system.html">回考点地图</a>
         </div>
@@ -157,6 +189,14 @@
   <script src="assets/js/core.js" defer></script>
   <script src="assets/js/bank.js" defer></script>
   <script src="assets/js/mock-paper.js" defer></script>
+  <script src="assets/js/paper-tpl-a.js" defer></script>
+  <script src="assets/js/paper-tpl-b.js" defer></script>
+  <script src="assets/js/paper-tpl-c.js" defer></script>
+  <script src="assets/js/paper-tpl-d.js" defer></script>
+  <script src="assets/js/paper-tpl-e.js" defer></script>
+  <script src="assets/js/paper-tpl-s.js" defer></script>
+  <script src="assets/js/paper-pool.js" defer></script>
+  <script src="assets/js/paper.js" defer></script>
   <script src="assets/js/mock.js" defer></script>
 </body>
 </html>
