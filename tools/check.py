@@ -18,10 +18,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE_FILES = ["index.html", "system.html", "strategy.html", "training.html",
-              "mock.html", "resources.html", "404.html"]
-NAV_LINKS = {"index.html", "system.html", "strategy.html", "training.html",
-             "mock.html", "resources.html"}
+PAGE_FILES = ["index.html", "system.html", "concept.html", "strategy.html",
+              "training.html", "mock.html", "resources.html", "404.html"]
+NAV_LINKS = {"index.html", "system.html", "concept.html", "strategy.html",
+             "training.html", "mock.html", "resources.html"}
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -57,7 +57,7 @@ def check_page_structure(name: str, html: str) -> None:
     if "assets/css/styles.css" not in html:
         err(name, "未引用 styles.css")
 
-    # 导航六链接齐全
+    # 导航七链接齐全
     for link in NAV_LINKS:
         if f'href="{link}"' not in html:
             err(name, f"导航缺少 {link}")

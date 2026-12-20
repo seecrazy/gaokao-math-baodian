@@ -6,7 +6,7 @@
 ## 1. 一分钟了解
 
 - **项目**：高考数学满分宝典，零构建纯静态网站，无后端、无依赖。
-- **页面**：`index.html` / `system.html`（知识地图）/ `strategy.html` / `training.html`（专项训练）/ `mock.html`（限时模考 200 套）/ `resources.html` / `404.html`。
+- **页面**：`index.html` / `system.html`（知识地图）/ `concept.html`（知识点精讲 39 篇）/ `strategy.html` / `training.html`（专项训练）/ `mock.html`（限时模考 200 套）/ `resources.html` / `404.html`。
 - **样式**：`assets/css/styles.css`（单文件设计系统，令牌在顶部 `:root`，v1.1 组件在第 21 节）。
 - **脚本**：`site.js`（导航）、`core.js`（GK 命名空间/存储/判分工具）、`bank.js`（120 题题库）、`mock-paper.js`（手写参考卷 19 题）、`knowledge.js`（39 考点 + 地图填充）、`quiz.js`（三模式练习引擎）、`mock.js`（模考引擎）、`progress.js`（进度清单）；组卷层 `paper-pool.js`（模板展开）+ `paper.js`（200 套确定性组卷）+ `paper-tpl-a..e/s.js`（126 个模板）。
 - **题库**：`bank.js` 的 `window.GK_BANK` 数组（120 题：单选 + 多选，覆盖 39 考点）；手写参考卷在 `mock-paper.js` 的 `window.GK_MOCK`（19 题，含 5 道解答题评分点，也是组卷题池的一部分）；参数化题目在 `paper-tpl-*.js` 的 `window.GK_TEMPLATES`（126 模板 → 1632 实例）。
@@ -95,7 +95,7 @@ python tools/check_papers.py   # 200 套组卷校验，退出码 0 = 通过
 1. **单选 `answer` 长度 1，多选长度 ≥ 2**，且都必须是 0–3 的下标。
 2. 多选题至少要有 1 个错误项（否则「全对/错选」档位无意义）。
 3. 每日题组 = 4 单选 + 1 多选（`pickDaily()` 保证）；**单选池至少要 4 道**，多选池至少 1 道。
-4. `kp` 必须存在于 `knowledge.js` 的 `GK_KPS`，否则考点筛选/地图题数会漏计；新增考点要同时改 `knowledge.js` 与 `system.html` 对应表格行。
+4. `kp` 必须存在于 `knowledge.js` 的 `GK_KPS`，否则考点筛选/地图题数会漏计；新增考点要同时改 `knowledge.js` 与 `system.html` 对应表格行，以及 `concept.html` 的对应 `.kp-block` 精讲块（见 4.4）。
 5. 数学表达式用 Unicode + `<sup>/<sub>`，不引入 KaTeX；行内包 `.mono`。
 6. 新题写完后：起本地服务器 → 打开 `training.html` → 用筛选选中该考点开组，确认新题出现且判分/讲解正确；再看 `system.html` 该考点「题数」是否 +1。
 7. 题量数字散落在文案里（首页、README、PROGRESS 的「120 题」「39 考点」「200 套」）——**改题量后全局搜索同步更新**（`system.html` 覆盖条等 `data-count-*` 由 JS 自动填充，不用改）。
@@ -148,14 +148,15 @@ python tools/check_papers.py   # 200 套组卷校验，退出码 0 = 通过
 
 - 考点表是静态 HTML 行：`<tr><td>考点名</td>…<td class="mono" data-count-kp="考点键">—</td><td><a href="training.html?topic=…&kp=…">去练题 →</a></td></tr>`。
 - **题数与覆盖条由 `knowledge.js` 自动填充**（`data-count-kp` / `data-count-total` / `data-count-coverage`），不要手写数字。
-- 新增考点的同步清单：`knowledge.js` 的 `GK_KPS` 加条目 → `system.html` 加表格行（含 `data-count-kp` 与深链）→ `bank.js` 至少配 1 道题。
+- 新增考点的同步清单：`knowledge.js` 的 `GK_KPS` 加条目 → `system.html` 加表格行（含 `data-count-kp`、「精讲 →」「去练题 →」两条深链）→ `concept.html` 加对应 `<div class="kp-block" id="kp-考点键">` 六段精讲块（并入目录卡）→ `bank.js` 至少配 1 道题。
+- **知识点精讲（`concept.html`）**：每块固定六段（六个 `h4`：考情/概念/结论/例题/陷阱/满分视角）+ `h3.kp-topic` 内「去练题 →」深链；锚点 `kp-<id>` 必须与 `knowledge.js` 考点键逐字一致（`system.html` 的深链依赖它）。纯静态无 JS，新增块无需改脚本。
 - 考点表最后一列表头必须有文字（空 `<th></th>` 会让 axe `td-has-header` 失败——v1.1 踩过）。
 - 每个专题的 `<details>` 内专题名保持 `h3`（标题层级不跳级）。
 - 分值地图表格的占比是估算值，改动时保留「估算、非题号预测」的免责说明。
 
 ### 4.5 修改站点文案 / 导航
 
-- **六链接**导航（首页/知识地图/满分策略/专项训练/限时模考/资料站）在**每个页面**的 `<header>` 里（纯静态无模板，改导航要改 7 处）；当前页高亮由 `site.js` 按文件名打 `aria-current`，新页面无需改 JS，**不要在 HTML 里手写 `aria-current`**（会重复打标）。
+- **七链接**导航（首页/知识地图/知识点精讲/满分策略/专项训练/限时模考/资料站）在**每个页面**的 `<header>` 里（纯静态无模板，改导航要改 8 处）；当前页高亮由 `site.js` 按文件名打 `aria-current`，新页面无需改 JS，**不要在 HTML 里手写 `aria-current`**（会重复打标）。
 - 页脚同理，每个页面一份；页脚栏目标题用 `<div class="footer-title">`，**不要改回 `<h4>`**（会造成标题跳级）。
 - 全站声明（非官方、不承诺分数、估算免责）分散在页脚与各页角落，删除前先读 DESIGN.md 第 6 节内容原则。
 
@@ -274,7 +275,7 @@ python tools/check_papers.py   # 200 套组卷校验，退出码 0 = 通过
 
 1. 新建 `xxx.html`，复制任一页的 header/footer/skip-link 结构。
 2. 顶部 `<head>` 补 title/description/canonical（对照现有页）。
-3. 导航加链接（7 个页面的 header 都要加，除非你先做模板化重构）。
+3. 导航加链接（8 个页面的 header 都要加，除非你先做模板化重构）。
 4. `sitemap.xml` 加 URL（记得是替换后的真域名）。
 5. `tools/check.py` 的 `PAGE_FILES` 与 `NAV_LINKS` 加入新文件名。
 6. 跑 `python tools/check.py` + 浏览器巡检。
@@ -283,7 +284,7 @@ python tools/check_papers.py   # 200 套组卷校验，退出码 0 = 通过
 
 - [ ] `python tools/check.py` 退出码 0。
 - [ ] 改动题池/组卷后 `python tools/check_papers.py` 退出码 0（前 60 套零重复断言在内）。
-- [ ] 本地起服，7 页控制台 0 错误，导航高亮正确。
+- [ ] 本地起服，8 页控制台 0 错误，导航高亮正确。
 - [ ] 专项训练全流程（筛选/深链/每日一练/错题重练/掌握度/清单持久化/清空）可用。
 - [ ] 限时模考全流程（选卷筛选/开考/作答/刷新续考/交卷判分/报告/错题入库）可用。
 - [ ] Lighthouse 深浅双主题 a11y = 100。
@@ -294,9 +295,9 @@ python tools/check_papers.py   # 200 套组卷校验，退出码 0 = 通过
 
 ## 10. 当前仓库状态
 
-- 版本：v1.2。
-- 内容：7 页；专项题库 120 题（39 考点全覆盖）+ 手写参考卷 19 题 + **200 套组卷模板 126 个（1632 实例）**；进度清单 24 项。
-- 验证：check.py PASS（0/0，7 页）；check_papers.py PASS（前 60 套零重复 / 蓝图 / 确定性）；7 页 Lighthouse a11y/best-practices/seo 深浅双主题全 100（14 次审计）；专项训练与模考交互回归全通过（详见 PROGRESS.md）。
-- 文档：`README.md`、`DESIGN.md`、`PROGRESS.md`、`HANDOFF.md` 已同步 v1.2。
+- 版本：v1.3。
+- 内容：8 页；知识点精讲 39 篇（六段式，`concept.html`）；专项题库 120 题（39 考点全覆盖）+ 手写参考卷 19 题 + **200 套组卷模板 126 个（1632 实例）**；进度清单 24 项。
+- 验证：check.py PASS（0/0，8 页）；check_papers.py PASS（前 60 套零重复 / 蓝图 / 确定性）；8 页 Lighthouse a11y/best-practices/seo 深浅双主题全 100（16 次审计）；39 篇六段结构与深链实测通过；专项训练与模考交互回归全通过（详见 PROGRESS.md）。
+- 文档：`README.md`、`DESIGN.md`、`PROGRESS.md`、`HANDOFF.md` 已同步 v1.3。
 - Git：本地仓库已初始化并提交（见 `git log`）。
 - 已知待办：GitHub Pages 实跑、`sitemap` 占位符替换、题库薄弱考点继续扩容（P0/P1 清单见 PROGRESS.md 第 6 节）。
