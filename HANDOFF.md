@@ -8,7 +8,7 @@
 - **项目**：高考数学满分宝典，零构建纯静态网站，无后端、无依赖。
 - **页面**：`index.html` / `system.html`（知识地图）/ `concept.html`（知识点精讲 39 篇）/ `strategy.html` / `training.html`（专项训练）/ `mock.html`（限时模考 200 套）/ `resources.html` / `404.html`。
 - **样式**：`assets/css/styles.css`（单文件设计系统，令牌在顶部 `:root`，v1.1 组件在第 21 节）。
-- **脚本**：`site.js`（导航）、`core.js`（GK 命名空间/存储/判分工具）、`bank.js`（120 题题库）、`mock-paper.js`（手写参考卷 19 题）、`knowledge.js`（39 考点 + 地图填充）、`quiz.js`（三模式练习引擎）、`mock.js`（模考引擎）、`progress.js`（进度清单）；组卷层 `paper-pool.js`（模板展开）+ `paper.js`（200 套确定性组卷）+ `paper-tpl-a..e/s.js`（126 个模板）。
+- **脚本**：`site.js`（导航）、`core.js`（GK 命名空间/存储/判分工具）、`bank.js`（120 题题库）、`mock-paper.js`（手写参考卷 19 题）、`knowledge.js`（39 考点 + 地图填充）、`quiz.js`（三模式练习引擎）、`mock.js`（模考引擎）、`progress.js`（进度清单）、`scratch.js`（草稿纸画板 + 数学符号插入）；组卷层 `paper-pool.js`（模板展开）+ `paper.js`（200 套确定性组卷）+ `paper-tpl-a..e/s.js`（126 个模板）。
 - **题库**：`bank.js` 的 `window.GK_BANK` 数组（120 题：单选 + 多选，覆盖 39 考点）；手写参考卷在 `mock-paper.js` 的 `window.GK_MOCK`（19 题，含 5 道解答题评分点，也是组卷题池的一部分）；参数化题目在 `paper-tpl-*.js` 的 `window.GK_TEMPLATES`（126 模板 → 1632 实例）。
 - **静态检查**：`tools/check.py`（页面）+ `tools/check_papers.py`（200 套组卷，底层 `tools/jsharness.js` 走 cscript/JScript，Python 3 无第三方库）。
 - **部署**：GitHub Pages，`.github/workflows/deploy.yml`（纯上传，无构建步骤）。
@@ -160,6 +160,14 @@ python tools/check_papers.py   # 200 套组卷校验，退出码 0 = 通过
 - 页脚同理，每个页面一份；页脚栏目标题用 `<div class="footer-title">`，**不要改回 `<h4>`**（会造成标题跳级）。
 - 全站声明（非官方、不承诺分数、估算免责）分散在页脚与各页角落，删除前先读 DESIGN.md 第 6 节内容原则。
 
+### 4.6 修改草稿纸 / 数学符号（`scratch.js` + `styles.css`）
+
+- **符号集**：改 `scratch.js` 顶部 `SYMBOL_GROUPS`（每项一个 Unicode 字符）。新符号若要能被判分，确认 `core.js normalizeAnswer` 的归一规则与题库 `accept` 写法一致（如 `−–—` 都归一成 `-`，`√` 与题库同码位）。
+- **画笔颜色/粗细**：`COLORS` / `WIDTHS` 数组（颜色同时出现在面板按钮 `style` 里，由脚本生成）。
+- **面板样式**：`styles.css` 第 21 节（`.scratch-*`）；画布底色恒为 `#ffffff`（深色模式下也保持白纸 + 对比度），改色前先读 DESIGN 5.9。
+- **持久化键**：只有 `gkbaodian:scratch:v1` 一个；改数据结构升 `:v2` 并写迁移（见 5.1 规则）。
+- 页面接入方式是**每页一行 `<script defer>`**（8 处）；新增页面记得加（见 Q9）。
+
 ## 5. 数据与状态
 
 ### 5.1 localStorage 键
@@ -174,6 +182,7 @@ python tools/check_papers.py   # 200 套组卷校验，退出码 0 = 通过
 | `gkbaodian:mock-attempts` | 累计模考次数 | `mock.js` |
 | `gkbaodian:mock-session:v1` | 模考断点（作答 + 截止时间戳 + submitted） | `mock.js` |
 | `gkbaodian:checklist:v1` | 进度清单 `{ "task-id": true, … }` | `progress.js` |
+| `gkbaodian:scratch:v1` | 草稿纸 `{v, s:[笔画矢量], n:便签文本}` | `scratch.js` |
 
 - 前缀 `gkbaodian:` 与兄弟项目 `zkbaodian:` 区分；新增键**必须**带前缀。
 - 列表/对象键带版本号 `:v1`；改数据结构时升 `:v2` 并写迁移（读旧键 → 转换 → 写新键 → 删旧键）。
@@ -237,6 +246,13 @@ python tools/check_papers.py   # 200 套组卷校验，退出码 0 = 通过
 - 报告里「练同类题」深链 → 专项训练带筛选开组。
 - 改题池后：`python tools/check_papers.py` 全绿（零重复/蓝图/确定性）。
 
+草稿纸（全站）：
+
+- FAB 开面板 → 画线（鼠标 + 触摸）→ `gkbaodian:scratch:v1` 有笔画 → 刷新后笔迹重放。
+- 橡皮擦除、撤销（笔画 -1）、清空（confirm → 笔迹/便签/画布三清）。
+- 点符号：聚焦填空输入框时插入**光标处**且焦点不丢（答案随 `input` 事件保存）；无聚焦时插入便签（400ms 防抖保存）。
+- Esc 关闭面板、`aria-expanded` 同步；打印时 FAB/面板不出现。
+
 ## 8. 常见问题
 
 ### Q1：GitHub Pages 上样式/脚本 404？
@@ -295,9 +311,9 @@ python tools/check_papers.py   # 200 套组卷校验，退出码 0 = 通过
 
 ## 10. 当前仓库状态
 
-- 版本：v1.3。
-- 内容：8 页；知识点精讲 39 篇（六段式，`concept.html`）；专项题库 120 题（39 考点全覆盖）+ 手写参考卷 19 题 + **200 套组卷模板 126 个（1632 实例）**；进度清单 24 项。
-- 验证：check.py PASS（0/0，8 页）；check_papers.py PASS（前 60 套零重复 / 蓝图 / 确定性）；8 页 Lighthouse a11y/best-practices/seo 深浅双主题全 100（16 次审计）；39 篇六段结构与深链实测通过；专项训练与模考交互回归全通过（详见 PROGRESS.md）。
-- 文档：`README.md`、`DESIGN.md`、`PROGRESS.md`、`HANDOFF.md` 已同步 v1.3。
+- 版本：v1.4。
+- 内容：8 页；知识点精讲 39 篇（六段式，`concept.html`）；**草稿纸 + 43 个数学符号（全站浮动面板，`scratch.js`）**；专项题库 120 题（39 考点全覆盖）+ 手写参考卷 19 题 + **200 套组卷模板 126 个（1632 实例）**；进度清单 24 项。
+- 验证：check.py PASS（0/0，8 页）；check_papers.py PASS（前 60 套零重复 / 蓝图 / 确定性）；8 页 Lighthouse a11y/best-practices/seo 深浅双主题全 100（16 次审计）；39 篇六段结构与深链实测通过；草稿纸画线/恢复/撤销/符号插入全流程实测通过；专项训练与模考交互回归全通过（详见 PROGRESS.md）。
+- 文档：`README.md`、`DESIGN.md`、`PROGRESS.md`、`HANDOFF.md` 已同步 v1.4。
 - Git：本地仓库已初始化并提交（见 `git log`）。
 - 已知待办：GitHub Pages 实跑、`sitemap` 占位符替换、题库薄弱考点继续扩容（P0/P1 清单见 PROGRESS.md 第 6 节）。

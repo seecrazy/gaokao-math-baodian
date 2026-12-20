@@ -139,7 +139,7 @@ def check_css() -> None:
     # 页面引用的类名至少在 CSS 中出现（抽样关键类）
     key_classes = ["site-header", "site-nav", "btn", "card", "quiz", "stamp",
                    "topic-card", "progress-panel", "checklist", "timeline",
-                   "rank-item", "band", "site-footer"]
+                   "rank-item", "band", "site-footer", "scratch-panel"]
     for c in key_classes:
         if f".{c}" not in text:
             warn("styles.css", f"关键类 .{c} 未定义")

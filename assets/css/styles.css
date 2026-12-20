@@ -2127,11 +2127,176 @@ table.data .num {
   }
 }
 
+/* ---------- 21. 草稿纸（手绘画板 + 数学符号） ---------- */
+.scratch-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 300;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  font: 600 14px/1 var(--font-sans);
+  cursor: pointer;
+  box-shadow: var(--shadow-lift);
+}
+
+.scratch-fab:hover {
+  background: var(--btn-primary-bg-hover);
+}
+
+.scratch-fab[aria-expanded="true"] {
+  background: var(--btn-gold-bg);
+  color: var(--btn-gold-fg);
+}
+
+.scratch-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  z-index: 300;
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+}
+
+.scratch-panel[hidden] {
+  display: none;
+}
+
+.scratch-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scratch-head strong {
+  font-size: 14px;
+  color: var(--ink);
+  margin-right: auto;
+}
+
+.scratch-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.scratch-chip {
+  min-height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper-soft);
+  color: var(--ink);
+  font: 500 13px/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.scratch-chip:hover {
+  border-color: var(--blue);
+}
+
+.scratch-chip[aria-pressed="true"] {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.scratch-swatch {
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.scratch-swatch[aria-pressed="true"] {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.scratch-close {
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper-soft);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.scratch-canvas {
+  width: 100%;
+  height: 240px;
+  display: block;
+  /* 恒为演算纸白：深色模式下也像一张真纸，笔色对比度恒定 */
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  touch-action: none; /* 触摸画线时阻止页面滚动 */
+  cursor: crosshair;
+}
+
+.scratch-symbols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.scratch-symbols .scratch-chip {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 6px;
+  font-size: 15px;
+}
+
+.scratch-note {
+  min-height: 54px;
+  resize: vertical;
+  font-size: 14px;
+}
+
+.scratch-hint {
+  font-size: 12px;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .scratch-fab {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .scratch-panel {
+    right: 8px;
+    left: 8px;
+    width: auto;
+    bottom: 66px;
+  }
+}
+
 @media print {
   .site-header,
   .site-footer,
   .btn,
-  .nav-toggle {
+  .nav-toggle,
+  .scratch-fab,
+  .scratch-panel {
     display: none !important;
   }
 

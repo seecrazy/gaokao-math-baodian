@@ -178,6 +178,14 @@ resources.html    资料站：提分优先级 + 真题三遍法 + 资料边界�
 - 选项按钮 hover 变蓝底；判分后正确绿/错误红/未选项变暗。
 - 进度条、quiz 进度条用 width 过渡 0.25–0.3s。
 
+### 5.9 草稿纸（全站浮动组件）
+
+- **入口**：右下角固定「草稿纸」胶囊按钮（`.scratch-fab`，z-index 300 高于页头 100 与 skip-link 200），`aria-expanded`/`aria-controls` 与面板同步；面板 `role="dialog"`、Esc 关闭、关闭后焦点还给按钮。
+- **面板结构**（`.scratch-panel`，`hidden` 切换）：头部工具条（画笔/橡皮/三色圆点/细粗/撤销/清空 + 关闭 ×）→ 画布（`.scratch-canvas`，`touch-action:none`）→ 43 个符号按钮（`.scratch-symbols`，五组平铺）→ 文字便签（复用 `.input`）→ 12px 说明行。
+- **画布恒为白纸**（`#ffffff`）：深色模式下也像一张真纸，笔色对比度恒定，规避深底低对比风险。
+- **数据**：矢量笔画（归一化坐标）+ 便签存 `gkbaodian:scratch:v1`；脚本注入式 DOM，页面只多一个 `<script defer>` 标签。
+- **打印**：FAB 与面板在 `@media print` 中隐藏。
+
 ## 6. 内容原则
 
 1. **数字先行**：能数字化的建议都带数字（3 分钟止损、43 分零失误、95% 正确率）。
